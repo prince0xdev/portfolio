@@ -11,10 +11,12 @@ export default function AboutSection() {
           </p>
         ))}
         <a
-          href="/resume-prince-ekpinse.pdf"
+          href="/resume"
+          target="_blank"
+          rel="noopener noreferrer"
           className="mt-8 inline-flex rounded-full border border-foreground/25 px-6 py-3 font-medium transition-colors hover:border-foreground"
         >
-          Read my resume (PDF)
+          Read my resume (in French)
         </a>
 
         <dl className="mt-14 grid gap-x-10 gap-y-8 border-t border-foreground/15 pt-8 sm:grid-cols-2">

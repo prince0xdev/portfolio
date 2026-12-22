@@ -18,7 +18,7 @@ const work: Job[] = [
     href: "https://djolio.com/",
     logo: "/logos/djolio.svg",
     title: "Data and Product Operations",
-    period: "Current",
+    period: "Oct 2026 – Present",
     about: "Online marketplace in Benin that delivers in Cotonou and Abomey-Calavi, with payment on delivery or online.",
     highlights: [],
   },
@@ -49,7 +49,7 @@ const work: Job[] = [
     href: "https://xedoapp.com/",
     logo: "/logos/xedo.webp",
     title: "Frontend Developer, remote",
-    period: "Aug 2024 – Present",
+    period: "Started Aug 2024",
     about: "Xèdo turns a WhatsApp catalogue into an online store.",
     highlights: [
       "Built the Xèdo catalogue app with Next.js on a NestJS API.",

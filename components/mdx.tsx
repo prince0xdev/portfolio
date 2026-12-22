@@ -92,7 +92,7 @@ const Code = ({ children, ...props }: { children: string }) => {
   const codeHTML = highlight(children)
   return (
     <code
-      className="bg-gray-100 dark:bg-neutral-800 px-1 py-0.5 rounded text-pink-600 font-mono text-sm"
+      className="bg-gray-100 dark:bg-neutral-800 px-1 py-0.5 rounded text-pink-600 dark:text-pink-200 font-mono text-sm"
       dangerouslySetInnerHTML={{ __html: codeHTML }}
       {...props}
     />

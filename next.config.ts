@@ -4,6 +4,15 @@ import type { NextConfig } from "next";
 const nextConfig = {
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
 
+  // The resume lives in a Google Doc, so it can be updated without a deploy.
+  async redirects() {
+    return ["/resume", "/cv", "/resume-prince-ekpinse.pdf"].map((source) => ({
+      source,
+      destination: "https://docs.google.com/document/d/1jBCDqjX-NQ72pB-3cKbdo3tJUOjtl6xt3aSIewswy4M/edit?usp=sharing",
+      permanent: false,
+    }));
+  },
+
   images: {
     remotePatterns: [
       {

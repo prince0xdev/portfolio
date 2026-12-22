@@ -50,7 +50,7 @@ export default function RootLayout({
         className={`${outfit.className} relative overflow-x-clip bg-gray-100 antialiased dark:bg-neutral-900`}
       >
         <ScrollProgress className="h-1" />
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <TooltipProvider>
             {children}
             <Footer/>

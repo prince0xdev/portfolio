@@ -16,7 +16,7 @@ Live at [prince0xdev.vercel.app](https://prince0xdev.vercel.app).
 - **Project pages.** Each featured project has its own page, with screenshots, what was built and the stack.
 - **Experience, profile and contact form.**
 - **A blog** written in MDX, in French.
-- **Light and dark themes.**
+- **Light theme, and a soft slate one.**
 
 ## 3D on a small data plan
 
@@ -74,7 +74,7 @@ npm run build
 | Projects and their pages | `data/projects.ts` |
 | Project screenshots | `public/projects/` |
 | Company logos | `public/logos/` |
-| Resume | `public/resume-prince-ekpinse.pdf` |
+| Resume | The Google Doc linked in `next.config.ts`, served at `/resume` |
 | Articles | `app/blog/posts/*.mdx` |
 
 The home page lays out four featured projects. To feature a different number, also update `components/ProjectsSection.tsx`.

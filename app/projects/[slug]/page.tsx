@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className="flex snap-x gap-4 overflow-x-auto pb-4 md:justify-center md:gap-10">
           {project.mobile.map((s) => (
             <figure key={s.src} className="w-[62vw] max-w-[17rem] shrink-0 snap-center">
-              <Image src={s.src} alt={s.alt} width={780} height={1688} sizes="(min-width: 768px) 272px, 62vw" className="aspect-[780/1688] w-full rounded-[1.6rem] border-4 border-neutral-900 object-cover object-top dark:border-neutral-600" />
+              <Image src={s.src} alt={s.alt} width={780} height={1688} sizes="(min-width: 768px) 272px, 62vw" className="aspect-[780/1688] w-full rounded-[1.6rem] border-4 border-[#17181c] object-cover object-top" />
               <figcaption className="mt-3 text-center text-muted-foreground">{s.caption}</figcaption>
             </figure>
           ))}

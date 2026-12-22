@@ -63,7 +63,7 @@ export function LogoTile({ src, name }: { src?: string; name: string }) {
             // eslint-disable-next-line @next/next/no-img-element -- tiny logos, some of them SVG
             <img src={src} alt="" loading="lazy" className="size-full object-contain" />
           ) : (
-            <span className="text-[2.6rem] leading-none font-semibold text-neutral-900">{name[0]}</span>
+            <span className="text-[2.6rem] leading-none font-semibold text-neutral-950">{name[0]}</span>
           )}
         </span>
       </div>

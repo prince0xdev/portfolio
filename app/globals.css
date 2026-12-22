@@ -95,24 +95,33 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+/* Mode doux : un gris ardoise, jamais du noir. */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  /* Les gris Tailwind utilisés avec dark: suivent la même teinte. */
+  --color-neutral-900: var(--background);
+  --color-neutral-800: oklch(0.42 0.017 268);
+  --color-neutral-700: oklch(0.48 0.017 268);
+  --color-neutral-600: oklch(0.55 0.017 268);
+  --color-neutral-500: oklch(0.76 0.01 268);
+  --color-neutral-400: oklch(0.82 0.01 268);
+  --color-blue-400: oklch(0.84 0.09 250);
+  --background: oklch(0.36 0.016 268);
+  --foreground: oklch(0.965 0.004 90);
+  --card: oklch(0.41 0.017 268);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.41 0.017 268);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
+  --secondary: oklch(0.44 0.017 268);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
+  --muted: oklch(0.44 0.017 268);
+  --muted-foreground: oklch(0.82 0.01 268);
+  --accent: oklch(0.44 0.017 268);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --border: oklch(1 0 0 / 16%);
+  --input: oklch(1 0 0 / 22%);
   --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
