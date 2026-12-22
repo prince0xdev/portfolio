@@ -138,6 +138,167 @@
   }
 }
 
+/* Entrée du hero : CSS seul, le texte n'attend pas le JavaScript */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .hero-rise {
+    animation: hero-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+}
+
+/* Mise en page */
+.page-width {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.5vw, 2.5rem);
+}
+.section-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+/* Scènes 3D en CSS : des écrans épais, inclinés par la souris et le scroll.
+   Variables fournies par components/three-d/Tilt.tsx */
+.stage {
+  position: relative;
+  height: clamp(17rem, 74vw, 27rem);
+  perspective: 1500px;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.scene-desk {
+  transform: rotateX(calc(9deg - var(--rx, 0) * 5deg - var(--p, 0) * 12deg))
+    rotateY(calc(-21deg + var(--ry, 0) * 9deg + var(--p, 0) * 10deg)) rotateZ(2deg);
+}
+.scene-phones {
+  transform: rotateX(calc(7deg - var(--rx, 0) * 5deg - var(--p, 0) * 10deg))
+    rotateY(calc(-12deg + var(--ry, 0) * 12deg + var(--p, 0) * 18deg));
+}
+.slab {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.slab-screen {
+  --r: 12px;
+  width: 84%;
+  max-width: 47rem;
+  aspect-ratio: 1440 / 900;
+  left: 50%;
+  top: 50%;
+  translate: -52% -52%;
+}
+.slab-phone {
+  --r: 20px;
+  width: clamp(5.8rem, 25%, 11.5rem);
+  aspect-ratio: 780 / 1688;
+}
+.phone-over {
+  right: 6%;
+  bottom: 4%;
+  transform: translateZ(90px);
+}
+.phone-front,
+.phone-left,
+.phone-right {
+  width: clamp(7rem, 27%, 13rem);
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+.phone-front {
+  transform: translateZ(70px);
+}
+.phone-left {
+  transform: translate3d(-104%, 5%, -40px) rotateY(16deg);
+}
+.phone-right {
+  transform: translate3d(104%, -5%, -40px) rotateY(-16deg);
+}
+.slab-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--r);
+}
+.slab-phone .slab-face {
+  border: 4px solid #17181c;
+}
+.slab-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r);
+  background: #34363d;
+  transform: translateZ(calc(var(--i) * -2px));
+}
+.slab-layer:first-child {
+  box-shadow: 0 40px 60px rgb(0 0 0 / 0.35);
+}
+@media (min-width: 1024px) {
+  .stage-tall {
+    height: min(80svh, 44rem);
+  }
+}
+
+/* Logos d'entreprises en relief */
+.logo-tile {
+  perspective: 500px;
+}
+.logo-body {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform: rotateX(14deg) rotateY(-26deg);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.job:hover .logo-body {
+  transform: rotateX(-6deg) rotateY(22deg);
+}
+.logo-face,
+.logo-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 22%;
+}
+.logo-face {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 17%;
+  background: #fff;
+}
+.logo-layer {
+  background: #d97706;
+  transform: translateZ(calc(var(--i) * -2px));
+}
+.logo-layer:first-child {
+  box-shadow: 0 14px 22px rgb(0 0 0 / 0.28);
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .logo-body {
+    transition: none;
+  }
+}
+
 /* Scrollbar personnalisée */
 ::-webkit-scrollbar {
   width: 8px;

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Monogramme Djolio (PLACEHOLDER) : carré encre, « D » blanc, point orange.
+       Reprend le principe du logo (mot sombre, un seul point de couleur). -->
+  <rect width="32" height="32" rx="7" fill="#171717"/>
+  <text x="14.5" y="23" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="21" fill="#FFFFFF">D</text>
+  <circle cx="25" cy="9" r="3" fill="#EA580C"/>
+</svg>

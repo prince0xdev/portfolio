@@ -1,63 +1,38 @@
-'use client'
-import React from 'react'
-import { Separator } from './ui/separator'
-import { BlurFade } from "@/components/magicui/blur-fade";
-import {DATA} from '@/data/resume'
-import {
-    Collapsible,
-    CollapsibleContent,
-    CollapsibleTrigger,
-  } from "@/components/ui/collapsible"
-import * as motion from "motion/react-client"
-import Image from 'next/image';
-import { ChevronRight } from 'lucide-react';
+import { DATA } from "@/data/resume";
+import { LogoTile } from "./three-d/Slab";
 
-function ExperienceSection() {
-    const data = DATA.work;
-    console.log(data)
+export default function ExperienceSection() {
   return (
-    <section className="flex flex-col gap-2 justify-center">
-        <BlurFade  delay={0.25} inView>
-            <h1 className='text-xl pb-4'>Work Experience</h1>
-        </BlurFade>
-      <Separator className='h-2 mb-4'/>
-      <div className='w-full text-md text-justify text-muted-foreground tracking-tight font-light'>
-        {
-          data.map((jobs, index)=> <div className='flex flex-col gap-3 mb-3 shadow-2xl rounded-sm p-2 border border-neutral-300 dark:border-neutral-700' key={index}>
-            <Collapsible>
-              <CollapsibleTrigger className='cursor-pointer w-full text-left'>
-                  <motion.div initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.4, scale: { type: "spring", visualDuration: 0.4, bounce: 0.5 },}} className='flex items-center justify-between'>
-                      <div className='flex items-center gap-2'>
-                          <div className='rounded-full'><Image className='rounded-full' src={jobs.logoUrl} width={50} height={0} alt={jobs.company}/></div>
-                          <div>
-                              <div className=' flex items-center gap-6'>
-                                <h3 className='dark:text-gray-200 text-neutral-900  tracking-tight'>{jobs.company}</h3>
-                                <ChevronRight className='w-4 text-neutral-500 dark:text-neutral-300'/>
-                              </div>
-                              <h4 className='text-sm text-muted-foreground tracking-tighter'>{jobs.title}</h4>
-                          </div>
-                      </div>
-                      <div className='hidden md:block'>
-                          <h3 className='text-sm text-muted-foreground tracking-tighter'>{jobs.start} - {jobs.end}</h3>
-                      </div>
-                  </motion.div>
-              </CollapsibleTrigger>
-              <CollapsibleContent>
-                <div className='text-sm text-muted-foreground tracking-tighter py-3'>
-                  {jobs.description && <p className='mb-3'>{jobs.description}</p>}
-                  <ul className="flex flex-col gap-2">
-                  {jobs.highlights.map((highlight, index)=><div  key={index}>
-                    <li><span className='rounded-full w-5 bg-gray-300'></span>{highlight}</li>
-                  </div>)}
-                  </ul>
-                </div>
-              </CollapsibleContent>
-            </Collapsible>
-          </div> )
-        }
-      </div>
+    <section className="page-width grid gap-8 pt-24 md:pt-36 lg:grid-cols-12">
+      <h2 className="section-title lg:sticky lg:top-12 lg:col-span-4 lg:self-start">Experience</h2>
+      <ol className="lg:col-span-8">
+        {DATA.work.map((job) => (
+          <li key={job.company} className="job grid grid-cols-[4.5rem_1fr] gap-x-5 border-t border-foreground/15 py-8 md:grid-cols-[6rem_1fr] md:gap-x-8">
+            <LogoTile src={job.logo} name={job.company} />
+            <div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="text-xl font-semibold tracking-tight md:text-2xl">
+                  {job.href ? (
+                    <a href={job.href} target="_blank" rel="noopener noreferrer" className="decoration-amber-500 decoration-2 underline-offset-4 hover:underline">
+                      {job.company}
+                    </a>
+                  ) : (
+                    job.company
+                  )}
+                </h3>
+                <p className="text-sm text-muted-foreground tabular-nums">{job.period}</p>
+              </div>
+              <p className="mt-1 font-medium">{job.title}</p>
+              <p className="mt-3 max-w-[60ch] leading-relaxed text-muted-foreground">{job.about}</p>
+              {job.highlights.length > 0 && (
+                <ul className="mt-3 max-w-[60ch] list-disc space-y-1.5 pl-5 leading-relaxed marker:text-amber-500">
+                  {job.highlights.map((h) => <li key={h}>{h}</li>)}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
-  )
+  );
 }
-
-export default ExperienceSection
