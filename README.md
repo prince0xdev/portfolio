@@ -1,91 +1,105 @@
-# 🚀 Personal Portfolio Website
+# Prince Ekpinse, portfolio
 
-## Overview
+The personal site of Prince Ekpinse, junior software developer in Abomey-Calavi, Benin.
 
-Welcome to my portfolio repository! This is a modern, responsive personal portfolio website built with Next.js 15, React 19, and Tailwind CSS. It showcases my projects, skills, and professional journey as a front-end developer.
+Live at [prince0xdev.vercel.app](https://prince0xdev.vercel.app).
 
-I'm **Prince Ekpinse** — a 19-year-old **front-end developer** from **Benin**, passionate about building fast, clean, and creative web experiences. My mission is to connect the world through **clean code**, **innovation**, and a spark of **African creativity**.
+![Home page: the name Prince Ekpinse next to a clay relief with the initials PE](docs/home.webp)
 
-Always open to exciting collaborations and tech challenges 🚀
+| Projects | Project page |
+| --- | --- |
+| ![Projects section with the BXLLER panel](docs/projects.webp) | ![BXLLER project page](docs/project-page.webp) |
 
-## 💡 About Me
+## What is on the site
 
-- 💻 [Ex] Junior Front-End Developer Intern at [FeexPay](https://feexpay.me/)
-- 🔭 Currently building [**Code Sweep**](https://github.com/prince0xdev/code-sweap) — a vscode extension to clean your code in one click.
-- 🌱 Learning more about **Next.js** and building **RESTful APIs**  
-- 🤝 Open to contributing to open-source projects and practical solutions  
-- 📝 I share my journey on [LinkedIn](https://www.linkedin.com/in/prince-ekpinse/)  
-- 🌐 Portfolio: [prince0xdev.vercel.app](https://prince0xdev.vercel.app)  
-- 📩 Contact me: `princeekpinse97@gmail.com`
+- **A 3D hero.** The initials PE as a clay relief, inspired by the bas-reliefs of Abomey. The light follows the pointer, and the 36 tiles flip to `</>` on scroll or on click.
+- **Project pages.** Each featured project has its own page, with screenshots, what was built and the stack.
+- **Experience, profile and contact form.**
+- **A blog** written in MDX, in French.
+- **Light and dark themes.**
 
+## 3D on a small data plan
+
+The home page weighs about 530 KB on a phone, scrolled to the end, 3D included.
+
+- The relief is drawn in code and rendered with [OGL](https://github.com/oframe/ogl). There is no 3D model to download.
+- The 3D code loads after the page itself, and rendering stops when the relief is off screen.
+- The device screens and company logos are plain CSS 3D.
+- A still image replaces the relief when data saver is on, on 2G, on devices with 2 GB of memory or less, without WebGL 2, or when the visitor prefers reduced motion. It also takes over if the animation runs too slowly.
+
+To compare both versions, add `?3d=on` or `?3d=off` to the address of the home page.
+
+## Stack
+
+| Part | Tools |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| Styles | Tailwind CSS 4, Radix UI, next-themes |
+| 3D | OGL, custom GLSL shaders, CSS 3D transforms |
+| Blog | MDX with next-mdx-remote, sugar-high |
+| Contact form | Mailzeet |
+| Hosting and analytics | Vercel, Vercel Analytics, Umami |
+
+## Run it locally
+
+You need Node.js 20.9 or later.
+
+```bash
+git clone https://github.com/prince0xdev/portfolio.git
+cd portfolio
+npm install
+npm run dev
+```
+
+Then open [localhost:3000](http://localhost:3000).
+
+The contact form needs a Mailzeet key in `.env.local`. The rest of the site works without it.
+
+```bash
+MAILZEET_API_KEY=your_key
+```
+
+Before pushing, check the types and the production build:
+
+```bash
+npx tsc --noEmit
+npm run build
+```
+
+## Edit the content
+
+| To change | Edit |
+| --- | --- |
+| Name, title, experience, education, links | `data/resume.tsx` |
+| Projects and their pages | `data/projects.ts` |
+| Project screenshots | `public/projects/` |
+| Company logos | `public/logos/` |
+| Resume | `public/resume-prince-ekpinse.pdf` |
+| Articles | `app/blog/posts/*.mdx` |
+
+The home page lays out four featured projects. To feature a different number, also update `components/ProjectsSection.tsx`.
+
+An article starts with this header:
+
+```yaml
 ---
-
-## ✨ Project Features
-
-### Core Functionality
-- 🌙 **Dark/Light Mode** - Seamless theme switching
-- 📱 **Responsive Design** - Optimized for all devices
-- 🎨 **Modern UI Components** - Built with Radix UI
-- 📝 **Blog Platform** - MDX-powered with syntax highlighting
-- ⚡ **Performance Optimized** - Built with Next.js 15 and Turbopack
-- 🔍 **SEO Friendly** - Optimized meta tags and sitemap
-
-### Interactive Elements
-- 📊 **Scroll Progress** - Visual progress indicator
-- 🌐 **Globe Visualization** - Interactive 3D globe
-- ✨ **Particle Effects** - Dynamic background animations
-- ⌨️ **Typing Animations** - Engaging text displays
-- 🎯 **Interactive Buttons** - Custom hover effects
-
-
-
+title: "Article title"
+publishedAt: "2026-12-22"
+summary: "One or two sentences shown in the list."
+image: "https://example.com/cover.jpg"
 ---
+```
 
-## 🛠️ Tech Stack
+## Code layout
 
-### Core
-- **Framework:** Next.js 15 (with Turbopack)
-- **Language:** TypeScript
-- **UI Library:** React 19
-- **Styling:** Tailwind CSS, Radix UI
-- **Animations:** Framer Motion
+```
+app/                  Pages, blog and contact API
+components/hero/      3D relief: height map, shaders, scene and fallback
+components/three-d/   CSS 3D screens and logos
+components/           Page sections
+data/                 Site content
+```
 
-### Content & Rendering
-- **Blog Engine:** MDX with remark/rehype plugins
-- **Syntax Highlighting:** rehype-highlight, sugar-high
-- **Date Handling:** date-fns
+## Contact
 
-### UI Components & Features
-- **UI Libraries:** Radix UI (Collapsible, Dialog, Tooltip)
-- **Icons:** Lucide React, Radix Icons
-- **Theming:** next-themes
-- **Animations:** Custom MagicUI components
-
-### Development & Deployment
-- **Type Checking:** TypeScript
-- **Linting:** ESLint
-- **Package Manager:** npm
-- **Deployment:** Vercel
-- **Analytics:** Vercel Analytics
-
----
-
-## 💬 Feedback is Welcome
-Open an issue or contact me directly — I’m always up for feedback and collaboration!
-
----
-
-## 🌐 Connect with Me
-<p>
-  <a href="https://www.linkedin.com/in/prince-ekpinse/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="https://github.com/prince0xdev" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-%23181717.svg?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-  <a href="https://x.com/prince0xdev" target="_blank">
-    <img src="https://img.shields.io/badge/Twitter-%231DA1F2.svg?style=for-the-badge&logo=twitter&logoColor=white" />
-  </a>
-</p>
-
-**Thanks for stopping by! Let’s build something great together 🚀**
+[princeekpinse97@gmail.com](mailto:princeekpinse97@gmail.com), [LinkedIn](https://www.linkedin.com/in/prince-ekpinse/), [X](https://x.com/prince0xdev)
