@@ -12,7 +12,7 @@ import { Tilt } from "./three-d/Tilt";
 /** Pictures fanned out behind the link to every project. */
 const FAN = ["h-calendar", "youtube-card", "virtual-r", "tokena"];
 
-function Panel({ project, lang, wide }: { project: Project; lang: Lang; wide?: boolean }) {
+function Panel({ project, lang, wide, flip }: { project: Project; lang: Lang; wide?: boolean; flip?: boolean }) {
   const { theme } = project;
   return (
     <Tilt className={cn("group relative", wide ? "lg:col-span-12" : "lg:col-span-6")}>
@@ -21,10 +21,11 @@ function Panel({ project, lang, wide }: { project: Project; lang: Lang; wide?: b
         style={{ backgroundColor: theme.background, color: theme.text }}
         className={cn(
           "flex h-full flex-col overflow-hidden rounded-3xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-amber-500",
-          wide && "lg:min-h-[34rem] lg:flex-row lg:items-center",
+          wide && "lg:min-h-[34rem] lg:items-center",
+          wide && (flip ? "lg:flex-row-reverse" : "lg:flex-row"),
         )}
       >
-        <div className={cn("p-6 md:p-10", wide && "lg:w-[36%] lg:shrink-0 lg:pr-0")}>
+        <div className={cn("p-6 md:p-10", wide && "lg:w-[36%] lg:shrink-0", wide && (flip ? "lg:pl-0" : "lg:pr-0"))}>
           <p className="text-sm opacity-75">{project.kind}</p>
           <h3 className="mt-2 text-3xl font-semibold tracking-[-0.03em] md:text-5xl">{project.name}</h3>
           <p className="mt-4 max-w-[26rem] text-base leading-relaxed text-pretty opacity-85">{project.summary}</p>
@@ -43,7 +44,7 @@ function Panel({ project, lang, wide }: { project: Project; lang: Lang; wide?: b
 
 export default function ProjectsSection({ lang }: { lang: Lang }) {
   const text = getMessages(lang).projects;
-  const [first, second, third, last] = getProjects(lang);
+  const [first, second, third, fourth, last] = getProjects(lang);
   return (
     <section id="projects" className="scroll-mt-4 pt-16 md:pt-24">
       <ScrollWord>{text.title}</ScrollWord>
@@ -52,6 +53,7 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
         <Panel lang={lang} project={first} wide />
         <Panel lang={lang} project={second} />
         <Panel lang={lang} project={third} />
+        <Panel lang={lang} project={fourth} wide flip />
         <Panel lang={lang} project={last} wide />
       </div>
 

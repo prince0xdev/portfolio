@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
   const title = `${project.name} | Prince Ekpinse`;
-  const images = [(project.desktop[0] ?? project.mobile[0]).src];
+  const images = [`/wall/${project.picture ?? slug}.webp`];
   return {
     title,
     description: project.summary,
@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: Props) {
       <Tilt>
         <header style={{ backgroundColor: project.theme.background, color: project.theme.text }} className="overflow-hidden">
           <div className="page-width grid items-center gap-x-8 pt-8 lg:min-h-svh lg:grid-cols-12 lg:pt-0">
-            <div className="lg:col-span-5">
+            <div className="pb-8 lg:col-span-5 lg:pb-0">
               <Link href={href(lang, "/projects")} className="inline-flex items-center gap-2 text-sm underline-offset-4 hover:underline">
                 <ArrowLeft className="size-4" />
                 {text.back}
@@ -74,6 +74,16 @@ export default async function ProjectPage({ params }: Props) {
         </header>
       </Tilt>
 
+      {project.story && (
+        <section className="page-width grid pt-16 md:pt-28 lg:grid-cols-12">
+          <div className="space-y-6 text-2xl leading-snug font-medium tracking-[-0.02em] text-pretty md:text-4xl lg:col-span-10">
+            {project.story.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="pt-20 md:pt-32">
         <ScrollWord>{text.built}</ScrollWord>
         <div className="page-width mt-4 grid md:mt-8 lg:grid-cols-12">
@@ -89,18 +99,18 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       <section aria-label={text.screenshots} className="page-width space-y-14 pt-20 md:space-y-24 md:pt-32">
-        {project.desktop.slice(1).map((s) => (
+        {(project.phones ? project.desktop : project.desktop.slice(1)).map((s) => (
           <figure key={s.src}>
             <Tilt className="rise">
-              <Image src={s.src} alt={s.alt} width={1440} height={900} sizes="(min-width: 1280px) 1200px, 94vw" className="w-full rounded-xl shadow-[0_24px_60px_rgb(40_20_10/0.16)] md:rounded-2xl" />
+              <Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes="(min-width: 1280px) 1200px, 94vw" className="w-full rounded-xl shadow-[0_24px_60px_rgb(40_20_10/0.16)] md:rounded-2xl" />
             </Tilt>
             <figcaption className="mt-4 text-muted-foreground">{s.caption}</figcaption>
           </figure>
         ))}
-        <div className="flex snap-x gap-4 overflow-x-auto pb-4 md:justify-center md:gap-10">
+        <div className="flex snap-x gap-4 overflow-x-auto pb-4 md:mx-auto md:max-w-[60rem] md:flex-wrap md:justify-center md:gap-x-10 md:gap-y-14 md:overflow-visible">
           {project.mobile.map((s) => (
             <figure key={s.src} className="w-[62vw] max-w-[17rem] shrink-0 snap-center">
-              <Image src={s.src} alt={s.alt} width={780} height={1688} sizes="(min-width: 768px) 272px, 62vw" className="aspect-[780/1688] w-full rounded-[1.6rem] border-4 border-[#17181c] object-cover object-top" />
+              <Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes="(min-width: 768px) 272px, 62vw" className="h-auto w-full drop-shadow-[0_18px_22px_rgb(40_20_10/0.2)]" />
               <figcaption className="mt-3 text-center text-muted-foreground">{s.caption}</figcaption>
             </figure>
           ))}

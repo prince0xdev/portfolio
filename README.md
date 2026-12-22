@@ -78,11 +78,12 @@ npm run build
 | Projects and their pages | `data/projects.ts` |
 | Pictures of the projects pile (1200 x 800) | `public/wall/` |
 | Project screenshots | `public/projects/` |
+| Phones and screens of the 3D scenes, device included in the picture | `public/devices/` |
 | Company logos | `public/logos/` |
 | Resume | The Google Doc linked in `next.config.ts`, served at `/resume` |
 | Articles | `app/blog/posts/*.mdx` |
 
-The home page lays out four featured projects. To feature a different number, also update `components/ProjectsSection.tsx`.
+The home page lays out five featured projects. To feature a different number, also update `components/ProjectsSection.tsx`.
 
 Every text is written in both languages side by side, as `t("English", "Français")`. TypeScript refuses a text with only one of them.
 

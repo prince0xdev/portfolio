@@ -2,7 +2,10 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import type { Project, Shot } from "@/data/projects";
 
-/** A screen with real thickness: stacked layers behind the picture. */
+/**
+ * A device with real thickness: copies of its own picture stacked behind it.
+ * They share one download, so nothing shows before the picture is there.
+ */
 function Slab({ shot, phone, className, sizes, priority }: {
   shot: Shot;
   phone?: boolean;
@@ -10,30 +13,25 @@ function Slab({ shot, phone, className, sizes, priority }: {
   sizes: string;
   priority?: boolean;
 }) {
+  const image = { src: shot.src, width: shot.width, height: shot.height, sizes, loading: priority ? ("eager" as const) : undefined };
   return (
     <div className={cn("slab", phone ? "slab-phone" : "slab-screen", className)}>
-      {Array.from({ length: 7 }, (_, i) => (
-        <span key={i} className="slab-layer" style={{ "--i": 7 - i } as React.CSSProperties} />
+      {/* eslint-disable-next-line @next/next/no-img-element -- 2 KB, a live CSS shadow is slower and gets clipped in 3D */}
+      <img src={`/devices/shadow-${phone ? "phone" : "screen"}.webp`} alt="" loading={image.loading ?? "lazy"} className="slab-shadow" />
+      {[4, 3, 2, 1].map((i) => (
+        <Image key={i} {...image} alt="" className="slab-layer" style={{ "--i": i } as React.CSSProperties} />
       ))}
-      <Image
-        src={shot.src}
-        alt={shot.alt}
-        width={phone ? 780 : 1440}
-        height={phone ? 1688 : 900}
-        sizes={sizes}
-        priority={priority}
-        className="slab-face"
-      />
+      <Image {...image} alt={shot.alt} fetchPriority={priority ? "high" : undefined} className="slab-face" />
     </div>
   );
 }
 
-/** Desktop screen with a phone in front, or three phones for a mobile app. */
+/** Desktop screen with a phone in front, or three phones when the app is the subject. */
 export function ProjectScene({ project, large, priority }: { project: Project; large?: boolean; priority?: boolean }) {
-  const { desktop, mobile } = project;
-  const phone = "(min-width: 768px) 220px, 30vw";
+  const { desktop, mobile, phones } = project;
+  const phone = "(min-width: 768px) 280px, 48vw";
 
-  if (!desktop.length) {
+  if (phones) {
     return (
       <div className="scene scene-phones">
         <Slab phone shot={mobile[1]} sizes={phone} className="phone-left" />

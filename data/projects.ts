@@ -2,6 +2,8 @@ import { localize, t, type Lang, type Text } from "@/lib/i18n";
 
 export interface Shot {
   src: string;
+  width: number;
+  height: number;
   alt: string;
   caption: string;
 }
@@ -13,20 +15,28 @@ export interface Project {
   /** One sentence for the home page panel. */
   summary: string;
   intro: string;
+  /** How the project came about, when it is worth telling. */
+  story?: string[];
   built: string[];
   stack: string[];
   link?: { href: string; label: string };
   /** Panel colours, taken from the product itself. */
   theme: { background: string; text: string; dark: boolean };
+  /** The first one stands in the 3D scene, unless `phones` puts three phones there. */
   desktop: Shot[];
+  phones?: boolean;
+  /** Name of its picture in public/wall, when it is not the slug. */
+  picture?: string;
   mobile: Shot[];
 }
 
-const shot = (file: string, alt: Text, caption: Text) => ({
-  src: `/projects/${file}.webp`,
-  alt,
-  caption,
-});
+const shot = (file: string, alt: Text, caption: Text, height = 900) => ({ src: `/projects/${file}.webp`, width: 1440, height, alt, caption });
+
+/** Pictures where the device and its screen are one single image, so a frame never shows up empty. */
+const device = (width: number, height: number) => (file: string, alt: Text, caption: Text) => ({ src: `/devices/${file}.webp`, width, height, alt, caption });
+const laptop = device(1500, 961);
+const iphone = device(760, 1552);
+const android = device(760, 1595);
 
 const PROJECTS = [
   {
@@ -47,15 +57,15 @@ const PROJECTS = [
     link: { href: t("https://www.bxller.store/en", "https://www.bxller.store/fr"), label: t("Visit bxller.store", "Visiter bxller.store") },
     theme: { background: "#120506", text: "#ffffff", dark: true },
     desktop: [
-      shot("bxller-product", t("BXLLER product page with a T-shirt rotating in 3D", "Page produit BXLLER avec un T-shirt qui tourne en 3D"), t("Product page: drag the T-shirt to turn it, then switch between front and back.", "Page produit : on fait glisser le T-shirt pour le tourner, puis on passe de la face au dos.")),
+      laptop("bxller-product", t("BXLLER product page with a T-shirt rotating in 3D", "Page produit BXLLER avec un T-shirt qui tourne en 3D"), t("Product page: drag the T-shirt to turn it, then switch between front and back.", "Page produit : on fait glisser le T-shirt pour le tourner, puis on passe de la face au dos.")),
       shot("bxller-home", t("BXLLER home page with a bible verse in large condensed letters", "Page d'accueil BXLLER avec un verset biblique en grandes lettres étroites"), t("The home page opens on the verse behind the brand.", "La page d'accueil s'ouvre sur le verset qui a inspiré la marque.")),
       shot("bxller-collection", t("Sacred Bloodline collection with three white T-shirts", "Collection Sacred Bloodline avec trois T-shirts blancs"), t("Sacred Bloodline, one of the collections, with several views of each piece.", "Sacred Bloodline, l'une des collections, avec plusieurs vues de chaque pièce.")),
       shot("bxller-about", t("BXLLER story page", "Page de l'histoire de BXLLER"), t("The story page, with the lookbook managed from the studio.", "La page de l'histoire de la marque, avec le lookbook géré depuis le studio.")),
     ],
     mobile: [
-      shot("bxller-m-product", t("BXLLER product page on a phone", "Page produit BXLLER sur téléphone"), t("Product page", "Page produit")),
-      shot("bxller-m-home", t("BXLLER home page on a phone", "Page d'accueil BXLLER sur téléphone"), t("Home", "Accueil")),
-      shot("bxller-m-shop", t("BXLLER shop filters on a phone", "Filtres de la boutique BXLLER sur téléphone"), t("Shop and filters", "Boutique et filtres")),
+      iphone("bxller-m-product", t("BXLLER product page on a phone", "Page produit BXLLER sur téléphone"), t("Product page", "Page produit")),
+      iphone("bxller-m-home", t("BXLLER home page on a phone", "Page d'accueil BXLLER sur téléphone"), t("Home", "Accueil")),
+      iphone("bxller-m-shop", t("BXLLER shop filters on a phone", "Filtres de la boutique BXLLER sur téléphone"), t("Shop and filters", "Boutique et filtres")),
     ],
   },
   {
@@ -75,14 +85,14 @@ const PROJECTS = [
     link: { href: t("https://tastify-six.vercel.app/en", "https://tastify-six.vercel.app/fr"), label: t("Visit Testify", "Visiter Testify") },
     theme: { background: "#dcdafa", text: "#14113d", dark: false },
     desktop: [
-      shot("testify-dash", t("Testify dashboard showing day 9 of 16 and 25 active testers", "Tableau de bord Testify au jour 9 sur 16, avec 25 testeurs actifs"), t("The client dashboard: where the test stands today and what comes next.", "Le tableau de bord client : où en est le test aujourd'hui et ce qui vient ensuite.")),
+      laptop("testify-dash", t("Testify dashboard showing day 9 of 16 and 25 active testers", "Tableau de bord Testify au jour 9 sur 16, avec 25 testeurs actifs"), t("The client dashboard: where the test stands today and what comes next.", "Le tableau de bord client : où en est le test aujourd'hui et ce qui vient ensuite.")),
       shot("testify-home", t("Testify home page", "Page d'accueil de Testify"), t("The home page states the problem and the answer in one sentence.", "La page d'accueil dit le problème et la réponse en une phrase.")),
       shot("testify-how", t("Testify how it works page", "Page « Comment ça marche » de Testify"), t("How it works, from enrolment to production access.", "Comment ça marche, de l'inscription à l'accès en production.")),
       shot("testify-affiliate", t("Testify affiliate program page", "Page du programme d'affiliation de Testify"), t("The affiliate program, paid by Mobile Money.", "Le programme d'affiliation, payé par Mobile Money.")),
     ],
     mobile: [
-      shot("testify-m-pricing", t("Testify payment receipt on a phone", "Reçu de paiement Testify sur téléphone"), t("Payment receipt", "Reçu de paiement")),
-      shot("testify-m-home", t("Testify home page on a phone", "Page d'accueil de Testify sur téléphone"), t("Home", "Accueil")),
+      iphone("testify-m-pricing", t("Testify payment receipt on a phone", "Reçu de paiement Testify sur téléphone"), t("Payment receipt", "Reçu de paiement")),
+      iphone("testify-m-home", t("Testify home page on a phone", "Page d'accueil de Testify sur téléphone"), t("Home", "Accueil")),
     ],
   },
   {
@@ -102,14 +112,46 @@ const PROJECTS = [
     link: { href: "https://elsie-kouloni.vercel.app/", label: t("Visit Elsie's site", "Visiter le site d'Elsie") },
     theme: { background: "#f8d5de", text: "#43101f", dark: false },
     desktop: [
-      shot("elsie-services", t("Services page of Elsie Kouloni with posters in 3D", "Page des services d'Elsie Kouloni avec des affiches en 3D"), t("Services, with her work standing next to the text in 3D.", "Les services, avec ses créations en 3D à côté du texte.")),
+      laptop("elsie-services", t("Services page of Elsie Kouloni with posters in 3D", "Page des services d'Elsie Kouloni avec des affiches en 3D"), t("Services, with her work standing next to the text in 3D.", "Les services, avec ses créations en 3D à côté du texte.")),
       shot("elsie-home", t("Home page of Elsie Kouloni", "Page d'accueil d'Elsie Kouloni"), t("The home page mixes a serif with her handwriting.", "La page d'accueil mêle une police à empattements et son écriture manuscrite.")),
       shot("elsie-projects", t("Projects page with filters", "Page des projets avec filtres"), t("All projects, filtered by type of work.", "Tous les projets, filtrés par type de travail.")),
       shot("elsie-about", t("About page of Elsie Kouloni", "Page « À propos » d'Elsie Kouloni"), t("The about page.", "La page « À propos ».")),
     ],
     mobile: [
-      shot("elsie-m-services", t("Services page on a phone", "Page des services sur téléphone"), t("Services", "Services")),
-      shot("elsie-m-home", t("Home page on a phone", "Page d'accueil sur téléphone"), t("Home", "Accueil")),
+      iphone("elsie-m-services", t("Services page on a phone", "Page des services sur téléphone"), t("Services", "Services")),
+      iphone("elsie-m-home", t("Home page on a phone", "Page d'accueil sur téléphone"), t("Home", "Accueil")),
+    ],
+  },
+  {
+    slug: "izytrust",
+    name: "Izytrust",
+    kind: t("Web and mobile app, client project", "Application web et mobile, projet client"),
+    summary: t("Holds the money between a buyer and a seller until both have kept their word.", "Garde l'argent entre un acheteur et un vendeur jusqu'à ce que chacun ait tenu parole."),
+    intro:
+      t("When you buy from a stranger online, one of you has to trust the other first. Izytrust stands in the middle: the buyer pays, the money is held, and the seller is paid once the deal is done.", "Quand on achète en ligne à un inconnu, l'un des deux doit faire confiance en premier. Izytrust se place au milieu : l'acheteur paie, l'argent est gardé, et le vendeur est payé une fois l'accord respecté."),
+    story: [
+      t("The client had bought a ready-made template: a Laravel site and a Flutter app. The site could be used. The app was too old to build on.", "Le client avait acheté un template tout prêt : un site en Laravel et une application en Flutter. Le site était utilisable. L'application, elle, était trop vieille pour repartir dessus."),
+      t("So I rebuilt the mobile app in React Native, screen by screen, and connected it to the Laravel side. It is finished enough to show here, but not released yet.", "J'ai donc refait l'application mobile en React Native, écran par écran, et je l'ai reliée à la partie Laravel. Elle est assez avancée pour être montrée ici, mais pas encore déployée."),
+    ],
+    built: [
+      t("The whole mobile app in React Native, in English and French, with a light and a dark theme.", "Toute l'application mobile en React Native, en français et en anglais, avec un thème clair et un thème sombre."),
+      t("Creating an escrow, with a summary before confirming: the fee, who pays it, and what the seller will receive.", "La création d'un séquestre, avec un récapitulatif avant de confirmer : les frais, qui les paie et ce que le vendeur recevra."),
+      t("Wallets in several currencies, from the CFA franc to Bitcoin, and payment through Moneroo.", "Des portefeuilles en plusieurs devises, du franc CFA au Bitcoin, et le paiement avec Moneroo."),
+      t("Sign-in by fingerprint, code or email, with two-factor security.", "La connexion par empreinte, code ou email, avec la double authentification."),
+    ],
+    stack: ["React Native", "Laravel", "Moneroo"],
+    theme: { background: "#cdec5f", text: "#0d3533", dark: false },
+    phones: true,
+    desktop: [
+      shot("izytrust-web", t("Web version of Izytrust with a form to create an escrow", "Version web d'Izytrust avec un formulaire pour créer un séquestre"), t("The web version, in Laravel: an escrow can be started from the first screen.", "La version web, en Laravel : on peut lancer un séquestre dès le premier écran."), 716),
+    ],
+    mobile: [
+      android("izytrust-m-home", t("Izytrust home screen with escrows, balance and transactions", "Écran d'accueil d'Izytrust avec les séquestres, le solde et les transactions"), t("Home", "Accueil")),
+      android("izytrust-m-escrow", t("Summary of an escrow before confirming it", "Récapitulatif d'un séquestre avant confirmation"), t("Before confirming", "Avant de confirmer")),
+      android("izytrust-m-wallet", t("Wallets in several currencies", "Portefeuilles en plusieurs devises"), t("Wallets", "Portefeuilles")),
+      android("izytrust-m-welcome", t("Welcome screen with fingerprint and code sign-in", "Écran de bienvenue avec connexion par empreinte et par code"), t("Quick sign-in", "Connexion rapide")),
+      android("izytrust-m-signup", t("Sign-up form for a buyer or a seller", "Formulaire d'inscription pour un acheteur ou un vendeur"), t("Buyer or seller", "Acheteur ou vendeur")),
+      android("izytrust-m-settings", t("Language and theme settings", "Réglages de la langue et du thème"), t("Language and theme", "Langue et thème")),
     ],
   },
   {
@@ -131,11 +173,13 @@ const PROJECTS = [
       label: t("See it on Google Play", "Voir sur Google Play"),
     },
     theme: { background: "#1c2a5e", text: "#ffffff", dark: true },
+    phones: true,
+    picture: "animation-foot-app",
     desktop: [],
     mobile: [
-      shot("animation-foot-m-list", t("Tournament search with filters", "Recherche de tournois avec filtres"), t("Search and filters", "Recherche et filtres")),
-      shot("animation-foot-m-home", t("Animation Foot home screen", "Écran d'accueil d'Animation Foot"), t("Latest tournaments", "Derniers tournois")),
-      shot("animation-foot-m-date", t("Date picker in Animation Foot", "Sélecteur de date dans Animation Foot"), t("Choosing a date", "Choix d'une date")),
+      android("animation-foot-m-list", t("Tournament search with filters", "Recherche de tournois avec filtres"), t("Search and filters", "Recherche et filtres")),
+      android("animation-foot-m-home", t("Animation Foot home screen", "Écran d'accueil d'Animation Foot"), t("Latest tournaments", "Derniers tournois")),
+      android("animation-foot-m-date", t("Date picker in Animation Foot", "Sélecteur de date dans Animation Foot"), t("Choosing a date", "Choix d'une date")),
     ],
   },
 ];
@@ -159,7 +203,7 @@ const visit = (href: string, label: Text = t("Visit the site", "Visiter le site"
 
 const CATALOGUE = [
   ...PROJECTS.map((p) => ({
-    id: p.slug,
+    id: ("picture" in p && p.picture) || p.slug,
     name: p.name,
     kind: p.kind,
     group: "Products",

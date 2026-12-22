@@ -162,22 +162,19 @@
     rotateY(calc(-12deg + var(--ry, 0) * 12deg + var(--p, 0) * 18deg));
 }
 .slab {
+  --gap: clamp(1px, 0.2vw, 2.5px);
   position: absolute;
   transform-style: preserve-3d;
 }
 .slab-screen {
-  --r: 12px;
   width: 84%;
   max-width: 47rem;
-  aspect-ratio: 1440 / 900;
   left: 50%;
   top: 50%;
   translate: -52% -52%;
 }
 .slab-phone {
-  --r: 20px;
   width: clamp(5.8rem, 25%, 11.5rem);
-  aspect-ratio: 780 / 1688;
 }
 .phone-over {
   right: 6%;
@@ -201,27 +198,32 @@
 .phone-right {
   transform: translate3d(104%, -5%, -40px) rotateY(-16deg);
 }
-.slab-face {
-  position: absolute;
-  inset: 0;
+.slab-face,
+.slab-layer {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  border-radius: var(--r);
+  height: auto;
 }
-.slab-phone .slab-face {
-  border: 4px solid #17181c;
+.slab-face {
+  position: relative;
 }
 .slab-layer {
   position: absolute;
   inset: 0;
-  border-radius: var(--r);
-  background: #34363d;
-  transform: translateZ(calc(var(--i) * -2px));
+  transform: translateZ(calc(var(--i) * -1 * var(--gap)));
 }
-.slab-layer:first-child {
-  box-shadow: 0 40px 60px rgb(0 0 0 / 0.35);
+.slab-shadow {
+  position: absolute;
+  max-width: none;
+  transform: translateZ(-16px);
+}
+.slab-phone .slab-shadow {
+  inset: -7% auto auto -26.3%;
+  width: 152.6%;
+}
+.slab-screen .slab-shadow {
+  inset: -12% auto auto -13.3%;
+  width: 126.6%;
 }
 @media (min-width: 1024px) {
   .stage-tall {
