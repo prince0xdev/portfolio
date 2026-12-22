@@ -58,15 +58,13 @@ const MESSAGES = {
   },
   blog: {
     title: t("My blog", "Mon blog"),
-    all: t("All articles (in French)", "Tous les articles"),
+    all: t("All articles", "Tous les articles"),
     metaDescription: t(
-      "Articles by Prince Ekpinse on learning to code and building in public, in French.",
+      "Articles by Prince Ekpinse on learning to code and building in public.",
       "Les articles de Prince Ekpinse : apprendre à coder et construire en public.",
     ),
-    search: t("Search an article by title or summary…", "Chercher un article par titre ou résumé…"),
-    count: t("{n} articles, in French", "{n} articles"),
-    countOne: t("1 article, in French", "1 article"),
-    none: t("No article found.", "Aucun article trouvé."),
+    minutes: t("{n} min read", "{n} min de lecture"),
+    next: t("Next article", "Article suivant"),
   },
   contact: {
     title: t("Have a project in mind?", "Vous avez un projet en tête ?"),

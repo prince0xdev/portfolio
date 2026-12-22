@@ -3,6 +3,7 @@ import {Outfit} from "next/font/google";
 import "../globals.css";
 import { SITE_URL } from "@/data/links";
 import { getMessages } from "@/data/messages";
+import { getArticlePaths } from "@/app/blog/utils";
 import { getProjects } from "@/data/projects";
 import { getProfile } from "@/data/resume";
 import { asLang, href, LANGS } from "@/lib/i18n";
@@ -66,6 +67,7 @@ export default async function RootLayout({ children, params }: Props) {
               { id: "blog", name: text.blog.title },
               { id: "contact", name: text.nav.contact },
             ]}
+            articles={getArticlePaths()}
             projects={getProjects(lang).map(({ slug, name }) => ({ slug, name }))}
           />
         </TooltipProvider>

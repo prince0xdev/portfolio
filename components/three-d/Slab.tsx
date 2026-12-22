@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Picture } from "@/components/Picture";
 import { cn } from "@/lib/utils";
 import type { Project, Shot } from "@/data/projects";
 
@@ -13,15 +13,15 @@ function Slab({ shot, phone, className, sizes, priority }: {
   sizes: string;
   priority?: boolean;
 }) {
-  const image = { src: shot.src, width: shot.width, height: shot.height, sizes, loading: priority ? ("eager" as const) : undefined };
+  const image = { src: shot.src, sizes, priority };
   return (
     <div className={cn("slab", phone ? "slab-phone" : "slab-screen", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element -- 2 KB, a live CSS shadow is slower and gets clipped in 3D */}
-      <img src={`/devices/shadow-${phone ? "phone" : "screen"}.webp`} alt="" loading={image.loading ?? "lazy"} className="slab-shadow" />
+      <img src={`/devices/shadow-${phone ? "phone" : "screen"}.webp`} alt="" loading={priority ? "eager" : "lazy"} className="slab-shadow" />
       {[4, 3, 2, 1].map((i) => (
-        <Image key={i} {...image} alt="" className="slab-layer" style={{ "--i": i } as React.CSSProperties} />
+        <Picture key={i} {...image} alt="" className="slab-layer" style={{ "--i": i } as React.CSSProperties} />
       ))}
-      <Image {...image} alt={shot.alt} fetchPriority={priority ? "high" : undefined} className="slab-face" />
+      <Picture {...image} alt={shot.alt} className="slab-face" />
     </div>
   );
 }

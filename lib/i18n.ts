@@ -20,7 +20,7 @@ export const alternates = (lang: Lang, path: string) => ({
 });
 
 /** Non-breaking spaces where French needs them: "Bonjour !", "45 Ko", "10 000". */
-const typeset = (text: string) =>
+export const typeset = (text: string) =>
   text
     .replace(/ (?=[:;?!»])/g, "\u00a0")
     .replace(/« /g, "«\u00a0")

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getBlogPosts } from "@/app/blog/utils";
+import { getArticlePaths, getArticles } from "@/app/blog/utils";
 import { SITE_URL } from "@/data/links";
 import { getProjects } from "@/data/projects";
 import { href, LANGS } from "@/lib/i18n";
@@ -14,9 +14,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: { en: url(path), fr: url(href("fr", path)) } },
     })),
   );
-  const articles = getBlogPosts().map((post) => ({
-    url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: post.metadata.publishedAt,
-  }));
+  const dates = Object.fromEntries(getArticles("en").map((a) => [`/blog/${a.slug}`, a.publishedAt]));
+  const articles = getArticlePaths().flatMap((paths) =>
+    LANGS.map((lang) => ({
+      url: url(href(lang, paths[lang])),
+      lastModified: dates[paths.en],
+      alternates: { languages: { en: url(paths.en), fr: url(href("fr", paths.fr)) } },
+    })),
+  );
   return [...pages, ...articles];
 }

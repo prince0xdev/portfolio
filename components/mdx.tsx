@@ -1,170 +1,22 @@
-import Link from 'next/link'
-import Image from 'next/image'
-import { MDXRemote } from 'next-mdx-remote/rsc'
-import { highlight } from 'sugar-high'
-import React from 'react'
-import { cn } from "@/lib/utils";
-import { Pre } from '@/components/CodeBlock'
-type TableProps = {
-    data: { 
-      headers: string[]; 
-      rows: string[][] 
-    }
-  };
-  
-  function Table({ data }: TableProps) {
-    const headers = data.headers.map((header, index) => (
-      <th key={index} className="border-b p-4 pt-0 pb-3 text-left font-medium">
-        {header}
-      </th>
-    ));
-    
-  
-    return (
-        <div className="my-6 w-full overflow-auto rounded-lg shadow-sm ring-1 ring-black/5">
-          <table className="w-full border-collapse text-sm text-left">
-            <thead className="bg-gray-100">
-              <tr>
-                {headers}
-              </tr>
-            </thead>
-            <tbody>
-              {data.rows.map((row, rowIndex) => (
-                <tr
-                  key={rowIndex}
-                  className={`transition-colors duration-200 ${
-                    rowIndex % 2 === 0 ? 'bg-white' : 'bg-gray-50'
-                  } hover:bg-blue-50`}
-                >
-                  {row.map((cell, cellIndex) => (
-                    <td key={cellIndex} className="p-4 border-b border-neutral-200">
-                      {cell}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )
-  }
+import Link from "next/link";
+import { MDXRemote } from "next-mdx-remote/rsc";
 
-// ✅ Lien stylisé
-const CustomLink = (props: any) => {
-  const { href, children } = props
-  if (href.startsWith('/')) {
-    return (
-      <Link href={href} className="text-blue-600 hover:underline" {...props}>
-        {children}
-      </Link>
-    )
-  }
-  if (href.startsWith('#')) {
-    return <a {...props} className="text-blue-600 hover:underline" />
-  }
-  return (
-    <a
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-blue-600 hover:underline"
-      {...props}
-    />
-  )
-}
-function RoundedImage(props: Omit<React.ComponentProps<typeof Image>, "alt"> & { 
-    alt: string;
-  }) {
-    return (
-      <div className="my-6 overflow-hidden rounded-lg border bg-secondary/20">
-        <Image 
-          {...props}
-          alt={props.alt}
-          width={'400'}
-          height={200}
-          className={cn("w-full", props.className)}
-        />
-      </div>
-    );
-  }
-
-// ✅ Code inline
-const Code = ({ children, ...props }: { children: string }) => {
-  const codeHTML = highlight(children)
-  return (
-    <code
-      className="bg-gray-100 px-1 py-0.5 rounded text-pink-600 font-mono text-sm"
-      dangerouslySetInnerHTML={{ __html: codeHTML }}
-      {...props}
-    />
-  )
-}
-
-
-
-// ✅ Citation
-const Blockquote = ({ children }: { children: React.ReactNode }) => (
-  <blockquote className="border-l-4 border-blue-500 pl-4 italic text-neutral-700 my-4">
-    {children}
-  </blockquote>
-)
-
-// ✅ Génération de titres avec ancres (h1, h2, ...)
-const slugify = (str: string): string =>
-  str
-    .toString()
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, '-')
-    .replace(/&/g, '-and-')
-    .replace(/[^\w\-]+/g, '')
-    .replace(/\-\-+/g, '-')
-
-const createHeading = (level: number) => {
-  const Heading = ({ children }: { children: string }) => {
-    const slug = slugify(children)
-    return React.createElement(
-      `h${level}`,
-      {
-        id: slug,
-        className: `group scroll-mt-24 text-${level === 1 ? '3xl' : level === 2 ? '2xl' : 'xl'} font-bold mt-8 mb-4`,
-      },
-      [
-        children,
-      ]
-    )
-  }
-  Heading.displayName = `Heading${level}`
-  return Heading
-}
-
-// ✅ Déclaration des composants
+/** Text of the articles. Its look is `.article` in globals.css. */
 const components = {
-  h1: createHeading(1),
-  h2: createHeading(2),
-  h3: createHeading(3),
-  h4: createHeading(4),
-  h5: createHeading(5),
-  h6: createHeading(6),
-  a: CustomLink,
-  Image: RoundedImage,
-  code: Code,
-  pre: Pre,
-  blockquote: Blockquote,
-  Table,
-  ul: (props: any) => <ul className="list-disc ml-10 my-4 space-y-2" {...props} />,
-  ol: (props: any) => <ol className="list-decimal ml-10 my-4 space-y-2" {...props} />,
-  li: (props: any) => <li className="leading-relaxed" {...props} />,
-  p: (props: any) => <p className="my-4 leading-7 text-neutral-800" {...props} />,
-}
-
-// ✅ Composant final
-export const CustomMDX = (props: any) => {
-  return (
-    <div className="prose max-w-none prose-img:mx-auto">
-      <MDXRemote
-        {...props}
-        components={{ ...components, ...(props.components || {}) }}
-      />
+  a: ({ href = "", ...props }: React.ComponentProps<"a">) =>
+    href.startsWith("/") ? <Link href={href} {...props} /> : <a href={href} {...(!href.startsWith("#") && { target: "_blank", rel: "noopener noreferrer" })} {...props} />,
+  // The h1 is the title of the page.
+  h1: (props: React.ComponentProps<"h2">) => <h2 {...props} />,
+  // Three shapes of the motif in place of a line.
+  hr: () => (
+    <div role="separator" className="break">
+      <svg viewBox="0 0 84 20" width={84} height={20} aria-hidden="true">
+        <circle cx={10} cy={10} r={10} fill="#ffb02e" />
+        <path d="M32 20h20l-10 -20z" fill="currentColor" />
+        <path d="M64 20a20 20 0 0 1 20 -20v20z" fill="#ff7a3d" />
+      </svg>
     </div>
-  )
-}
+  ),
+};
+
+export const CustomMDX = ({ source }: { source: string }) => <MDXRemote source={source} components={components} />;

@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { Picture } from "@/components/Picture";
 
 /** Resting angle of each print, so the pile looks laid by hand. */
 const ANGLES = [-2.5, 4, -5, 3, -3.5, 5];
@@ -95,7 +95,7 @@ export function PrintDeck({
         >
           {/* Pictures load two projects ahead, not all at once. */}
           {n <= reached && (
-            <Image src={`/wall/${id}.webp`} alt="" fill loading="eager" sizes="(min-width: 1024px) 660px, 88vw" className="object-cover object-top" />
+            <Picture src={`/wall/${id}.webp`} alt="" loading="eager" sizes="(min-width: 1024px) 660px, 88vw" className="absolute inset-0 size-full object-cover object-top" />
           )}
         </div>
       ))}

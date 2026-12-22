@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { fill, getMessages } from "@/data/messages";
 import { getProjects } from "@/data/projects";
 import { alternates, asLang, href } from "@/lib/i18n";
+import { Picture } from "@/components/Picture";
 import { ScrollWord } from "@/components/ScrollWord";
 import { ProjectScene } from "@/components/three-d/Slab";
 import { Tilt } from "@/components/three-d/Tilt";
@@ -102,7 +102,7 @@ export default async function ProjectPage({ params }: Props) {
         {(project.phones ? project.desktop : project.desktop.slice(1)).map((s) => (
           <figure key={s.src}>
             <Tilt className="rise">
-              <Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes="(min-width: 1280px) 1200px, 94vw" className="w-full rounded-xl shadow-[0_24px_60px_rgb(40_20_10/0.16)] md:rounded-2xl" />
+              <Picture src={s.src} alt={s.alt} sizes="(min-width: 1280px) 1200px, 94vw" className="h-auto w-full drop-shadow-[0_24px_30px_rgb(40_20_10/0.18)]" />
             </Tilt>
             <figcaption className="mt-4 text-muted-foreground">{s.caption}</figcaption>
           </figure>
@@ -110,7 +110,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className="flex snap-x gap-4 overflow-x-auto pb-4 md:mx-auto md:max-w-[60rem] md:flex-wrap md:justify-center md:gap-x-10 md:gap-y-14 md:overflow-visible">
           {project.mobile.map((s) => (
             <figure key={s.src} className="w-[62vw] max-w-[17rem] shrink-0 snap-center">
-              <Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes="(min-width: 768px) 272px, 62vw" className="h-auto w-full drop-shadow-[0_18px_22px_rgb(40_20_10/0.2)]" />
+              <Picture src={s.src} alt={s.alt} sizes="(min-width: 768px) 272px, 62vw" className="h-auto w-full drop-shadow-[0_18px_22px_rgb(40_20_10/0.2)]" />
               <figcaption className="mt-3 text-center text-muted-foreground">{s.caption}</figcaption>
             </figure>
           ))}

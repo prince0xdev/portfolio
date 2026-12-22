@@ -15,7 +15,7 @@ export default function Hero({ lang }: { lang: Lang }) {
       <div className="relative z-10 page-width pt-8 md:pointer-events-none md:pt-0 md:pb-16">
         <div className="hero-rise flex items-center gap-3">
           <Image
-            src="/ekpinse.webp"
+            src="/avatar.webp" unoptimized
             alt=""
             width={44}
             height={44}

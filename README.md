@@ -17,7 +17,7 @@ Live at [prince0xdev.vercel.app](https://prince0xdev.vercel.app).
 - **Scrolling with inertia.** [Lenis](https://github.com/darkroomengineering/lenis) smooths the wheel, and the giant titles slide sideways as you scroll.
 - **Project pages.** Each featured project has its own page, with screenshots, what was built and the stack.
 - **Experience, profile and contact form.**
-- **A blog** written in MDX, in French.
+- **A blog** written in MDX, in English and French, with covers drawn from the shapes of the site.
 - **A full-screen menu** in the bottom bar, to jump to any section or page.
 - **English and French.** English has no prefix, French lives under `/fr`. Someone arriving on the home page is sent to the language of their browser.
 
@@ -39,7 +39,7 @@ To compare both versions, add `?3d=on` or `?3d=off` to the address of the home p
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
 | Styles | Tailwind CSS 4, Radix UI |
 | 3D | OGL, custom GLSL shaders, CSS 3D transforms |
-| Blog | MDX with next-mdx-remote, sugar-high |
+| Blog | MDX with next-mdx-remote |
 | Contact form | Mailzeet |
 | Hosting and analytics | Vercel, Vercel Analytics, Umami |
 
@@ -77,11 +77,12 @@ npm run build
 | Buttons, titles and form texts | `data/messages.ts` |
 | Projects and their pages | `data/projects.ts` |
 | Pictures of the projects pile (1200 x 800) | `public/wall/` |
-| Project screenshots | `public/projects/` |
-| Phones and screens of the 3D scenes, device included in the picture | `public/devices/` |
+| Project screenshots, device included in the picture | `public/devices/` |
 | Company logos | `public/logos/` |
 | Resume | The Google Doc linked in `next.config.ts`, served at `/resume` |
-| Articles | `app/blog/posts/*.mdx` |
+| Articles | `app/blog/posts/en/*.mdx` and `app/blog/posts/fr/*.mdx` |
+
+After adding or changing a picture in `public/wall/` or `public/devices/`, run `npm run images`: it prepares every size ahead of time, so no visitor waits for a resize. Give a changed picture a new name, because browsers keep the old one.
 
 The home page lays out six featured projects. To feature a different number, also update `components/ProjectsSection.tsx`.
 
@@ -94,9 +95,11 @@ An article starts with this header:
 title: "Article title"
 publishedAt: "2026-12-22"
 summary: "One or two sentences shown in the list."
-image: "https://example.com/cover.jpg"
+id: "name-of-the-article"
 ---
 ```
+
+The `id` is the same in both languages. It links the two versions and picks the cover in `components/ArticleCover.tsx`; the picture shown when sharing is `public/covers/<id>.png`.
 
 ## Code layout
 

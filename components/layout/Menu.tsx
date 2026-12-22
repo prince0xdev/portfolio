@@ -12,6 +12,8 @@ export interface MenuContent {
   /** Sections of the home page, by element id. */
   sections: { id: string; name: string }[];
   projects: { slug: string; name: string }[];
+  /** Path of each article in every language. */
+  articles: Record<Lang, string>[];
 }
 
 const underline = "decoration-2 underline-offset-4 hover:underline aria-[current=page]:underline";

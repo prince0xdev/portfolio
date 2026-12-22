@@ -1,0 +1,473 @@
+{
+ "/devices/animation-foot-m-date.webp": {
+  "width": 760,
+  "height": 1595,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/animation-foot-m-home.webp": {
+  "width": 760,
+  "height": 1595,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/animation-foot-m-list.webp": {
+  "width": 760,
+  "height": 1595,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/bxller-about.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/bxller-collection.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/bxller-home.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/bxller-m-home.webp": {
+  "width": 760,
+  "height": 1552,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/bxller-m-product.webp": {
+  "width": 760,
+  "height": 1552,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/bxller-m-shop.webp": {
+  "width": 760,
+  "height": 1552,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/bxller-product.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/elsie-about.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/elsie-home.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/elsie-m-home.webp": {
+  "width": 760,
+  "height": 1552,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/elsie-m-services.webp": {
+  "width": 760,
+  "height": 1552,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/elsie-projects.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/elsie-services.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/izytrust-m-escrow.webp": {
+  "width": 760,
+  "height": 1595,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/izytrust-m-home.webp": {
+  "width": 760,
+  "height": 1595,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/izytrust-m-settings.webp": {
+  "width": 760,
+  "height": 1595,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/izytrust-m-signup.webp": {
+  "width": 760,
+  "height": 1595,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/izytrust-m-wallet.webp": {
+  "width": 760,
+  "height": 1595,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/izytrust-m-welcome.webp": {
+  "width": 760,
+  "height": 1595,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/izytrust-web.webp": {
+  "width": 1500,
+  "height": 778,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/portfolio-deck.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/portfolio-home.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/portfolio-m-deck.webp": {
+  "width": 760,
+  "height": 1552,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/portfolio-m-home.webp": {
+  "width": 760,
+  "height": 1552,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/portfolio-m-menu.webp": {
+  "width": 760,
+  "height": 1552,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/portfolio-menu.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/testify-affiliate.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/testify-dash.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/testify-home.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/testify-how.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/testify-m-home.webp": {
+  "width": 760,
+  "height": 1552,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/testify-m-pricing.webp": {
+  "width": 760,
+  "height": 1552,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/wall/animation-foot-app.webp": {
+  "width": 1200,
+  "height": 800,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/wall/ballamas.webp": {
+  "width": 1200,
+  "height": 800,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/wall/bxller.webp": {
+  "width": 1200,
+  "height": 800,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/wall/code-sweep.webp": {
+  "width": 1200,
+  "height": 800,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/wall/elsie-kouloni.webp": {
+  "width": 1200,
+  "height": 800,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/wall/h-calendar.webp": {
+  "width": 1200,
+  "height": 800,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/wall/izysell.webp": {
+  "width": 1200,
+  "height": 800,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/wall/izytrust.webp": {
+  "width": 1200,
+  "height": 800,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/wall/nft.webp": {
+  "width": 1200,
+  "height": 800,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/wall/portfolio.webp": {
+  "width": 1200,
+  "height": 800,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/wall/testify.webp": {
+  "width": 1200,
+  "height": 800,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/wall/tokena.webp": {
+  "width": 1200,
+  "height": 800,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/wall/virtual-r.webp": {
+  "width": 1200,
+  "height": 800,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/wall/youtube-card.webp": {
+  "width": 1200,
+  "height": 800,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ }
+}

@@ -1,60 +1,62 @@
 import fs from "fs";
 import path from "path";
-import type { Lang } from "@/lib/i18n";
+import { LANGS, typeset, type Lang } from "@/lib/i18n";
+import type { CoverId } from "@/components/ArticleCover";
 
 type Metadata = {
+  /** Same in both languages: links an article to its translation and its cover. */
+  id: CoverId;
   title: string;
   publishedAt: string;
   summary: string;
-  image?: string;
 };
 
-const parseFrontmatter = (fileContent: string) => {
-  const frontmatterRegex = /---\s*([\s\S]*?)\s*---/;
-  const match = frontmatterRegex.exec(fileContent);
-  const frontMatterBlock = match![1];
-  const content = fileContent.replace(frontmatterRegex, "").trim();
-  const frontMatterLines = frontMatterBlock.trim().split("\n");
-  const metadata: Partial<Metadata> = {};
+export interface Article extends Metadata {
+  slug: string;
+  content: string;
+  /** Reading time. */
+  minutes: number;
+}
 
-  frontMatterLines.forEach((line) => {
-    const [key, ...valueArr] = line.split(": ");
-    let value = valueArr.join(": ").trim();
-    value = value.replace(/^['"](.*)['"]$/, "$1");
-    metadata[key.trim() as keyof Metadata] = value;
-  });
+const FOLDER = path.join(process.cwd(), "app", "blog", "posts");
 
-  return { metadata: metadata as Metadata, content };
-};
+function read(lang: Lang, file: string): Article {
+  const source = fs.readFileSync(path.join(FOLDER, lang, file), "utf-8");
+  const [, head, text] = /^---\s*([\s\S]*?)\s*---\s*([\s\S]*)$/.exec(source)!;
+  const set = (value: string) => (lang === "fr" ? typeset(value) : value);
+  const body = set(text);
+  const metadata = Object.fromEntries(
+    head.split("\n").map((line) => {
+      const at = line.indexOf(":");
+      return [line.slice(0, at).trim(), line.slice(at + 1).trim().replace(/^['"](.*)['"]$/, "$1")];
+    }),
+  ) as Metadata;
+  return {
+    ...metadata,
+    title: set(metadata.title),
+    summary: set(metadata.summary),
+    slug: path.basename(file, ".mdx"),
+    // The page already shows the title.
+    content: body.replace(/^# .*\n/, ""),
+    minutes: Math.max(1, Math.round(body.split(/\s+/).length / 200)),
+  };
+}
 
-const getMDXFiles = (dir: string) =>
-  fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx");
+/** Articles in a language, newest first. */
+export const getArticles = (lang: Lang) =>
+  fs
+    .readdirSync(path.join(FOLDER, lang))
+    .filter((file) => file.endsWith(".mdx"))
+    .map((file) => read(lang, file))
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
-const readMDXFile = (filePath: string) => {
-  const rawContent = fs.readFileSync(filePath, "utf-8");
-  return parseFrontmatter(rawContent);
-};
-
-const getMDXData = (dir: string) => {
-  const mdxFiles = getMDXFiles(dir);
-  return mdxFiles.map((file) => {
-    const { metadata, content } = readMDXFile(path.join(dir, file));
-    const slug = path.basename(file, path.extname(file));
-
-    return {
-      metadata,
-      slug,
-      content,
-    };
-  });
-};
-export const getBlogPosts = () => {
-  return getMDXData(path.join(process.cwd(), "app", "blog", "posts")).sort(
-    (a, b) =>
-      new Date(b.metadata.publishedAt).getTime() -
-      new Date(a.metadata.publishedAt).getTime(),
+/** The path of every article in each language: { en: "/blog/…", fr: "/blog/…" }. */
+export function getArticlePaths(): Record<Lang, string>[] {
+  const all = LANGS.map((lang) => [lang, getArticles(lang)] as const);
+  return all[0][1].map(
+    ({ id }) => Object.fromEntries(all.map(([lang, list]) => [lang, `/blog/${list.find((a) => a.id === id)!.slug}`])) as Record<Lang, string>,
   );
-};
+}
 
 export const formatDate = (date: string, lang: Lang) =>
   new Date(`${date.slice(0, 10)}T00:00:00Z`).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US", {

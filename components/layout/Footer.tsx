@@ -29,7 +29,7 @@ function dockItem(label: string, children: React.ReactNode, className = "", key 
 }
 
 export default function Footer(content: MenuContent) {
-  const { lang, labels } = content;
+  const { lang, labels, articles } = content;
   const other: Lang = lang === "en" ? "fr" : "en";
   const switchLabel = other === "fr" ? "Lire en français" : "Read in English";
   const pathname = usePathname();
@@ -111,7 +111,7 @@ export default function Footer(content: MenuContent) {
           switchLabel,
           // A full page load, so the page's language changes with its text.
           <a
-            href={href(other, page)}
+            href={href(other, articles.find((a) => a[lang] === page)?.[other] ?? page)}
             lang={other}
             hrefLang={other}
             aria-label={switchLabel}

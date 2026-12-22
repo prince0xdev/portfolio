@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { fill, getMessages } from "@/data/messages";
 import { getCatalogue, getProjects, type Project } from "@/data/projects";
 import { href, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { Picture } from "@/components/Picture";
 import { ScrollWord } from "@/components/ScrollWord";
 import { ProjectScene } from "./three-d/Slab";
 import { Tilt } from "./three-d/Tilt";
@@ -70,7 +70,7 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
           <span aria-hidden="true" className="fan relative block h-60 md:h-80 lg:h-full lg:flex-1">
             {FAN.map((id, n) => (
               <span key={id} className="fan-print" style={{ "--n": n } as React.CSSProperties}>
-                <Image src={`/wall/${id}.webp`} alt="" fill sizes="(min-width: 1024px) 440px, 58vw" className="object-cover object-top" />
+                <Picture src={`/wall/${id}.webp`} alt="" sizes="(min-width: 1024px) 440px, 58vw" className="absolute inset-0 size-full object-cover object-top" />
               </span>
             ))}
           </span>
