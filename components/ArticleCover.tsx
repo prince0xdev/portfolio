@@ -89,7 +89,43 @@ function Eye() {
   );
 }
 
+/** An old phone that came apart, and the one rebuilt block by block beside it. */
+function Rebuilt() {
+  const part = (n: number) => ({ className: "cover-part", style: { "--n": n } as React.CSSProperties });
+  return (
+    <>
+      <g {...part(0)}>
+        <g transform="rotate(-14 180 210)">
+          <path d="M112 78a20 20 0 0 1 20 -20h96a20 20 0 0 1 20 20v104l-34 22l-30 -26l-36 30l-36 -22z" fill={INK} />
+          <path d="M126 78h108v88l-22 14l-28 -24l-36 30l-22 -14z" fill="#fff" />
+        </g>
+      </g>
+      <g {...part(1)}>
+        <g transform="rotate(-7 180 260)">
+          <path d="M112 224l36 22l36 -30l30 26l34 -22v96a20 20 0 0 1 -20 20h-96a20 20 0 0 1 -20 -20z" fill={INK} />
+          <path d="M126 250l22 14l36 -30l28 24l22 -14v62h-108z" fill="#fff" />
+        </g>
+      </g>
+      <rect x={344} y={36} width={172} height={328} rx={28} fill={INK} />
+      <g {...part(2)}>
+        <rect x={358} y={62} width={144} height={66} rx={8} fill="#ffb02e" />
+        <circle cx={391} cy={95} r={18} fill={INK} />
+      </g>
+      <g {...part(3)}>
+        <rect x={358} y={136} width={68} height={92} rx={8} fill="#fff" />
+        <path d="M434 228a68 92 0 0 1 68 -92v92z" fill="#ff7a3d" />
+      </g>
+      <g {...part(4)}>
+        <path d="M358 304l36 -62l36 62z" fill="#cdec5f" />
+        <path d="M430 304l36 -62l36 62z" fill="#fff" />
+        <rect x={358} y={312} width={144} height={34} rx={8} fill="#cdec5f" />
+      </g>
+    </>
+  );
+}
+
 const COVERS = {
+  template: { background: "#9fdcf2", Art: Rebuilt },
   portfolio: { background: "#ffc154", Art: Days },
   hosting: { background: "#cdec5f", Art: House },
   data: { background: "#dcdafa", Art: Strand },

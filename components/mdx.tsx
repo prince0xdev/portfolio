@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import { Picture } from "./Picture";
 
 /** Text of the articles. Its look is `.article` in globals.css. */
 const components = {
@@ -15,6 +16,14 @@ const components = {
         <path d="M32 20h20l-10 -20z" fill="currentColor" />
         <path d="M64 20a20 20 0 0 1 20 -20v20z" fill="#ff7a3d" />
       </svg>
+    </div>
+  ),
+  /** Phones side by side: names of pictures in public/devices, separated by spaces. */
+  Phones: ({ files, alt }: { files: string; alt: string }) => (
+    <div role="img" aria-label={alt} className="phones">
+      {files.split(" ").map((file) => (
+        <Picture key={file} src={`/devices/${file}.webp`} alt="" sizes="(min-width: 768px) 240px, 30vw" />
+      ))}
     </div>
   ),
 };

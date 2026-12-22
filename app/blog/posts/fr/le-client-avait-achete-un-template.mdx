@@ -1,0 +1,87 @@
+---
+title: "Le client avait acheté un template. J'ai dû refaire l'application."
+publishedAt: "2026-12-22"
+summary: "Un site qui marche, une application mobile trop vieille pour démarrer, et un choix à faire : réparer ou recommencer. L'histoire d'Izytrust, et ce qu'il faut vérifier avant d'acheter un template."
+id: "template"
+---
+
+Sur le papier, le projet était presque fini.
+
+Le client avait acheté un template tout prêt : un site en Laravel et une application mobile en Flutter. Il restait à mettre ses couleurs, son logo, et à lancer.
+
+Le site, oui. L'application, elle, ne compilait même pas.
+
+## Le projet, en deux mots
+
+Izytrust sert de **tiers de confiance** entre un acheteur et un vendeur.
+
+Quand tu achètes en ligne à quelqu'un que tu ne connais pas, l'un de vous deux doit faire confiance en premier. Ici, l'acheteur paie, l'argent est gardé au milieu, et le vendeur est payé quand l'accord est respecté.
+
+Il y a donc de l'argent en jeu. Une application qui démarre une fois sur deux, ce n'est pas possible.
+
+## Ce que j'ai trouvé en ouvrant le code
+
+Quand un vieux projet refuse de démarrer, tu te dis d'abord que c'est une petite erreur. Tu corriges une version, puis une autre apparaît.
+
+Cette fois, il y avait trois problèmes en même temps :
+
+- **L'application ne compilait plus.** Elle avait été écrite pour des outils qui ont changé depuis.
+- **Des paquets étaient abandonnés.** Plus personne ne les mettait à jour.
+- **Le code était dur à modifier.** Même en la faisant démarrer, chaque changement aurait coûté cher.
+
+Le troisième point est le plus important. Une erreur de compilation, ça se répare. Un code que personne n'ose toucher, tu le paies à chaque nouvelle demande du client.
+
+## Réparer ou recommencer ?
+
+Refaire à zéro fait toujours envie à un développeur. C'est aussi souvent une mauvaise idée. Alors je me suis posé une question simple :
+
+> Si je répare aujourd'hui, est-ce que je pourrai encore travailler dessus dans six mois ?
+
+La réponse était non.
+
+Il y avait aussi une raison plus personnelle, et je préfère la dire : **je maîtrise mieux React Native que Flutter**. Sauver un vieux projet dans un outil que je connais moins, c'était prendre deux risques à la fois.
+
+Mais je n'ai pas tout jeté. La partie Laravel fonctionnait, donc je l'ai gardée. J'ai refait l'application mobile, et seulement elle.
+
+## Le plus long : les écrans
+
+On imagine que le plus dur, c'est la technique. Pour moi, ça a été **le nombre d'écrans**.
+
+L'inscription, la connexion, l'accueil, les portefeuilles, la création d'un accord, le récapitulatif, le profil, les réglages. Chacun en thème clair et en thème sombre, en français et en anglais.
+
+<Phones files="izytrust-m-home izytrust-m-escrow izytrust-m-signup" alt="Trois écrans d'Izytrust : l'accueil, le récapitulatif avant confirmation et l'inscription" />
+
+Aucun de ces écrans n'est impossible à faire. C'est leur addition qui prend du temps.
+
+## Oui, j'ai utilisé l'IA
+
+Le temps était mon vrai problème, et l'IA m'a aidé à le rattraper. Je ne vois pas pourquoi je le cacherais.
+
+Mais elle ne répond pas à ma place devant le client. Décider de garder Laravel, de refaire le mobile, de vérifier que les frais affichés sont les bons : ça, c'est mon travail. Quand une application touche à l'argent des gens, tu dois comprendre ce que tu livres.
+
+**L'IA m'a fait gagner du temps. Elle ne m'a pas enlevé la responsabilité.**
+
+## Avant d'acheter un template
+
+Un template n'est pas une mauvaise idée. Le site de ce projet le prouve. Mais voici ce que je conseille de vérifier avant de payer :
+
+- **La date de la dernière mise à jour.** Si elle remonte à plus d'un an, méfie-toi, surtout pour une application mobile.
+- **Les commentaires récents.** Pas la note générale : les derniers messages, et si l'auteur y répond.
+- **Chaque partie séparément.** Un bon site ne garantit pas une bonne application.
+- **La technologie.** Demande à ton développeur s'il la connaît, avant l'achat et pas après.
+- **Un essai.** L'application doit démarrer sur un vrai téléphone, pas seulement sur les images de la page de vente.
+
+Si tu es client, montre le lien à un développeur avant de sortir ta carte. Dix minutes de lecture peuvent t'éviter de payer deux fois.
+
+Si tu es développeur, ouvre le code **avant** d'annoncer un prix ou un délai.
+
+## Où on en est
+
+L'application est refaite et reliée au serveur. Elle n'est pas encore déployée. Tu peux voir les écrans et le détail du projet [sur la page d'Izytrust](/fr/projects/izytrust).
+
+Ce que je retiens tient en une phrase : un template te fait gagner du temps seulement si quelqu'un peut encore le faire évoluer.
+
+---
+
+> *Build. Share. Repeat.*  
+> — [@prince0xdev](https://github.com/prince0xdev/)

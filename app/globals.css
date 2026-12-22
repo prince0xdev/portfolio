@@ -556,6 +556,18 @@
   padding: 0;
   background: none;
 }
+.article > .phones {
+  display: flex;
+  gap: clamp(0.5rem, 2.5vw, 2rem);
+  max-width: 48rem;
+  margin-block: 2.6em;
+}
+.article .phones img {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  filter: drop-shadow(0 14px 16px rgb(40 20 10 / 0.2));
+}
 .article > .break {
   display: flex;
   justify-content: center;

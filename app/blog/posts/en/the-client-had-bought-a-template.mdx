@@ -1,0 +1,87 @@
+---
+title: "The Client Had Bought a Template. I Had to Rebuild the App."
+publishedAt: "2026-12-22"
+summary: "A site that works, a mobile app too old to start, and a choice to make: repair or start over. The story of Izytrust, and what to check before you buy a template."
+id: "template"
+---
+
+On paper, the project was almost finished.
+
+The client had bought a ready-made template: a Laravel site and a Flutter mobile app. All that was left was to add the colours, the logo, and launch.
+
+For the site, yes. The app didn't even compile.
+
+## The project in a few words
+
+Izytrust is a **trusted middleman** between a buyer and a seller.
+
+When you buy online from someone you don't know, one of you has to trust the other first. Here, the buyer pays, the money is held in the middle, and the seller is paid once the deal is honoured.
+
+So there is money at stake. An app that starts every other time is not an option.
+
+## What I found when I opened the code
+
+When an old project refuses to start, you first tell yourself it's a small error. You fix one version, then another problem shows up.
+
+This time, there were three problems at once:
+
+- **The app no longer compiled.** It had been written for tools that have changed since.
+- **Some packages were abandoned.** Nobody was updating them anymore.
+- **The code was hard to change.** Even if I got it to start, every change would have been expensive.
+
+The third point matters most. A compilation error can be repaired. Code that nobody dares to touch is something you pay for with every new request from the client.
+
+## Repair or start over?
+
+Starting from scratch is always tempting for a developer. It's also often a bad idea. So I asked myself a simple question:
+
+> If I repair it today, will I still be able to work on it in six months?
+
+The answer was no.
+
+There was also a more personal reason, and I'd rather say it: **I know React Native better than Flutter**. Saving an old project in a tool I know less well meant taking two risks at once.
+
+But I didn't throw everything away. The Laravel side worked, so I kept it. I rebuilt the mobile app, and only that.
+
+## The longest part: the screens
+
+People imagine that the hardest part is the technical side. For me, it was **the number of screens**.
+
+Sign-up, sign-in, home, wallets, creating a deal, the summary, the profile, the settings. Each one in a light and a dark theme, in French and in English.
+
+<Phones files="izytrust-m-home izytrust-m-escrow izytrust-m-signup" alt="Three Izytrust screens: home, the summary before confirming, and sign-up" />
+
+None of these screens is impossible to build. It's adding them all up that takes time.
+
+## Yes, I used AI
+
+Time was my real problem, and AI helped me make up for it. I don't see why I should hide it.
+
+But it doesn't answer to the client in my place. Deciding to keep Laravel, to rebuild the mobile app, to check that the fees on screen are the right ones: that is my job. When an app touches people's money, you have to understand what you deliver.
+
+**AI saved me time. It didn't take the responsibility away from me.**
+
+## Before you buy a template
+
+A template isn't a bad idea. The site in this project proves it. But here is what I recommend checking before you pay:
+
+- **The date of the last update.** If it's more than a year old, be careful, especially with a mobile app.
+- **The recent comments.** Not the overall rating: the latest messages, and whether the author replies.
+- **Each part separately.** A good site doesn't guarantee a good app.
+- **The technology.** Ask your developer if they know it, before you buy and not after.
+- **A trial.** The app should start on a real phone, not only in the pictures on the sales page.
+
+If you're a client, show the link to a developer before you take out your card. Ten minutes of reading can save you from paying twice.
+
+If you're a developer, open the code **before** you give a price or a deadline.
+
+## Where things stand
+
+The app is rebuilt and connected to the server. It isn't released yet. You can see the screens and the details [on the Izytrust page](/projects/izytrust).
+
+What I take away fits in one sentence: a template only saves you time if someone can still build on it.
+
+---
+
+> *Build. Share. Repeat.*  
+> — [@prince0xdev](https://github.com/prince0xdev/)

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function Card({ article, lang, wide }: { article: Article; lang: Lang; wide?: boolean }) {
   return (
-    <li className={cn(wide && "lg:col-span-3")}>
+    <li className={cn(wide && "col-span-full")}>
       <Link
         href={href(lang, `/blog/${article.slug}`)}
         className={cn("group block rounded-3xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-amber-500", wide && "lg:grid lg:grid-cols-12 lg:items-center lg:gap-12")}
@@ -50,14 +50,15 @@ function Card({ article, lang, wide }: { article: Article; lang: Lang; wide?: bo
 
 export default async function BlogPage({ params }: Props) {
   const lang = asLang((await params).lang);
+  const articles = getArticles(lang);
   return (
     <>
       <div className="page-width pt-6">
         <Header lang={lang} />
       </div>
       <ScrollWord as="h1">{getMessages(lang).blog.title}</ScrollWord>
-      <ul className="page-width mt-6 grid gap-x-6 gap-y-14 pb-36 md:mt-10 md:gap-y-20 lg:grid-cols-3">
-        {getArticles(lang).map((article, i) => (
+      <ul className={cn("page-width mt-6 grid gap-x-6 gap-y-14 pb-36 md:mt-10 md:gap-y-20", (articles.length - 1) % 3 ? "md:grid-cols-2" : "lg:grid-cols-3")}>
+        {articles.map((article, i) => (
           <Card key={article.id} article={article} lang={lang} wide={i === 0} />
         ))}
       </ul>
