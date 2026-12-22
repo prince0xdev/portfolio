@@ -33,8 +33,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     applicationName: "Prince Ekpinse",
     authors: [{ name: "Prince Ekpinse", url: SITE_URL }],
     creator: "Prince Ekpinse",
-    // Proves to Google Search Console that the site is ours. Keep it, or access is lost.
-    verification: { google: "cpt3OhpniTPYJn7RBvx0-pvFFfrIhk6tiSE5J4zW4eA" },
     robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
   };
 }
