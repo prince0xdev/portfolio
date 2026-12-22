@@ -110,6 +110,14 @@
   .hero-rise {
     animation: hero-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
+  .word-enter {
+    animation: word-enter 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  @keyframes word-enter {
+    from {
+      transform: translate3d(80vw, 0, 0);
+    }
+  }
   @keyframes hero-rise {
     from {
       opacity: 0;
@@ -126,7 +134,7 @@
   padding-inline: clamp(1.25rem, 3.5vw, 2.5rem);
 }
 .section-title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: clamp(2.1rem, 5vw, 4rem);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.035em;
@@ -240,9 +248,9 @@
 /* Titres géants qui glissent au scroll : joints de tuiles comme le relief du hero */
 .scroll-word {
   display: inline-block;
-  padding-block: 0.06em 0.2em;
+  padding-block: 0.2em 0.2em;
   padding-right: 0.06em;
-  font-size: clamp(4.1rem, 15vw, 17rem);
+  font-size: clamp(2.75rem, 12.5vw, 15rem);
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.055em;

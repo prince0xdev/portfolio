@@ -1,17 +1,22 @@
+import type { MetadataRoute } from "next";
 import { getBlogPosts } from "@/app/blog/utils";
-import { PROJECTS } from "@/data/projects";
-import { DATA } from "@/data/resume";
+import { SITE_URL } from "@/data/links";
+import { getProjects } from "@/data/projects";
+import { href, LANGS } from "@/lib/i18n";
 
-export const baseUrl = DATA.url;
-
-export default async function sitemap() {
-  const blogs = getBlogPosts().map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
+export default function sitemap(): MetadataRoute.Sitemap {
+  const url = (path: string) => SITE_URL + (path === "/" ? "" : path);
+  const paths = ["/", "/projects", "/blog", ...getProjects("en").map((p) => `/projects/${p.slug}`)];
+  const pages = paths.flatMap((path) =>
+    LANGS.map((lang) => ({
+      url: url(href(lang, path)),
+      lastModified: new Date().toISOString().split("T")[0],
+      alternates: { languages: { en: url(path), fr: url(href("fr", path)) } },
+    })),
+  );
+  const articles = getBlogPosts().map((post) => ({
+    url: `${SITE_URL}/blog/${post.slug}`,
     lastModified: post.metadata.publishedAt,
   }));
-  const routes = ["", "/projects", "/blog", ...PROJECTS.map((p) => `/projects/${p.slug}`)].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString().split("T")[0],
-  }));
-  return [...routes, ...blogs];
+  return [...pages, ...articles];
 }

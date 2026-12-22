@@ -1,14 +1,17 @@
-import { DATA } from "@/data/resume";
+import { getMessages } from "@/data/messages";
+import { getProfile } from "@/data/resume";
+import type { Lang } from "@/lib/i18n";
 import { ScrollWord } from "@/components/ScrollWord";
 import { LogoTile } from "./three-d/Slab";
 
-export default function ExperienceSection() {
+export default function ExperienceSection({ lang }: { lang: Lang }) {
+  const { work } = getProfile(lang);
   return (
     <section className="pt-24 md:pt-36">
-      <ScrollWord>Experience</ScrollWord>
+      <ScrollWord>{getMessages(lang).experience.title}</ScrollWord>
       <div className="page-width mt-4 grid md:mt-8 lg:grid-cols-12">
       <ol className="lg:col-span-9 lg:col-start-4">
-        {DATA.work.map((job) => (
+        {work.map((job) => (
           <li key={job.company} className="job grid grid-cols-[4.5rem_1fr] gap-x-5 border-t border-foreground/15 py-8 md:grid-cols-[6rem_1fr] md:gap-x-8">
             <LogoTile src={job.logo} name={job.company} />
             <div>

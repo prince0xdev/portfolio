@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { fill, type Messages } from "@/data/messages";
+import { href, type Lang } from "@/lib/i18n";
 
 interface Post {
   slug: string;
@@ -13,7 +15,7 @@ interface Post {
   };
 }
 
-export default function BlogList({ posts, isHome = false }: { posts: Post[], isHome?: boolean }) {
+export default function BlogList({ posts, text, lang }: { posts: Post[]; text: Messages["blog"]; lang: Lang }) {
   const [query, setQuery] = useState("");
 
   const filtered = query.trim()
@@ -26,8 +28,7 @@ export default function BlogList({ posts, isHome = false }: { posts: Post[], isH
 
   return (
     <div>
-      {isHome === false && (
-        <div className="relative mb-10">
+      <div className="relative mb-10">
           <svg
             className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none"
             width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"
@@ -38,42 +39,43 @@ export default function BlogList({ posts, isHome = false }: { posts: Post[], isH
 
           <input
             type="text"
-            placeholder="Search an article by title or summary…"
+            placeholder={text.search}
+            aria-label={text.search}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
            className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-neutral-200 bg-white text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-400 transition-colors"
           />
-        </div>
-      )}
+      </div>
 
       <p className="text-xs text-neutral-400 mb-4">
-        {filtered.length} article{filtered.length > 1 ? "s" : ""}
+        {filtered.length === 1 ? text.countOne : fill(text.count, { n: filtered.length })}
       </p>
 
       <div className="divide-y divide-neutral-100">
         {filtered.length === 0 ? (
           <p className="text-center py-12 text-sm text-neutral-400">
-            Aucun résultat.
+            {text.none}
           </p>
         ) : (
           filtered.map((post) => (
             <Link
               key={post.slug}
-              href={`/blog/${post.slug}`}
+              href={href(lang, `/blog/${post.slug}`)}
               className="group grid grid-cols-[1fr_88px] border-b-2 border-neutral-200 gap-5 py-5 items-start"
             >
               <div>
                 <p className="text-[11px] uppercase tracking-widest text-neutral-400 mb-2">
-                  {new Date(post.metadata.publishedAt).toLocaleDateString("fr-FR", {
+                  {new Date(post.metadata.publishedAt).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US", {
+                    timeZone: "UTC",
                     year: "numeric",
                     month: "long",
                     day: "numeric",
                   })}
                 </p>
-                <h2 className="text-base font-medium text-neutral-900 leading-snug mb-1.5 group-hover:text-neutral-500 transition-colors">
+                <h2 lang="fr" className="text-base font-medium text-neutral-900 leading-snug mb-1.5 group-hover:text-neutral-500 transition-colors">
                   {post.metadata.title}
                 </h2>
-                <p className="text-sm text-neutral-500 leading-relaxed line-clamp-2">
+                <p lang="fr" className="text-sm text-neutral-500 leading-relaxed line-clamp-2">
                   {post.metadata.summary}
                 </p>
               </div>

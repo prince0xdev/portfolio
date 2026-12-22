@@ -1,3 +1,5 @@
+import { localize, t, type Lang, type Text } from "@/lib/i18n";
+
 export interface Shot {
   src: string;
   alt: string;
@@ -20,120 +22,120 @@ export interface Project {
   mobile: Shot[];
 }
 
-const shot = (file: string, alt: string, caption: string): Shot => ({
+const shot = (file: string, alt: Text, caption: Text) => ({
   src: `/projects/${file}.webp`,
   alt,
   caption,
 });
 
-export const PROJECTS: Project[] = [
+const PROJECTS = [
   {
     slug: "bxller",
     name: "BXLLER",
-    kind: "Online store",
-    summary: "A Christian streetwear store where every shirt can be turned around in 3D, even on a small data plan.",
+    kind: t("Online store", "Boutique en ligne"),
+    summary: t("A Christian streetwear store where every shirt can be turned around in 3D, even on a small data plan.", "Une boutique de streetwear chrétien où chaque T-shirt se tourne en 3D, même avec un petit forfait data."),
     intro:
-      "BXLLER sells streetwear with a message. The store had to feel as bold as the clothes and still open quickly on a phone in Cotonou, so the 3D is computed in the browser instead of downloaded.",
+      t("BXLLER sells streetwear with a message. The store had to feel as bold as the clothes and still open quickly on a phone in Cotonou, so the 3D is computed in the browser instead of downloaded.", "BXLLER vend du streetwear qui porte un message. La boutique devait avoir autant de caractère que les vêtements et s'ouvrir vite sur un téléphone à Cotonou : la 3D est donc calculée dans le navigateur au lieu d'être téléchargée."),
     built: [
-      "A 3D T-shirt viewer generated from two photos, front and back. There is no 3D file to download: 45 KB of images on mobile.",
-      "A still image instead of 3D when data saver is on, on slow networks or without WebGL.",
-      "The full shop in English and French: collections, filters, wishlist, cart, orders and order tracking.",
-      "A studio for the brand to manage orders, products, stock, lookbook, messages and newsletter.",
-      "A versioned API that recalculates prices, stock and fees on the server.",
+      t("A 3D T-shirt viewer generated from two photos, front and back. There is no 3D file to download: 45 KB of images on mobile.", "Une vue 3D du T-shirt générée à partir de deux photos, face et dos. Aucun fichier 3D à télécharger : 45 Ko d'images sur mobile."),
+      t("A still image instead of 3D when data saver is on, on slow networks or without WebGL.", "Une image fixe à la place de la 3D si l'économiseur de données est activé, si le réseau est lent ou sans WebGL."),
+      t("The full shop in English and French: collections, filters, wishlist, cart, orders and order tracking.", "La boutique complète en anglais et en français : collections, filtres, favoris, panier, commandes et suivi de commande."),
+      t("A studio for the brand to manage orders, products, stock, lookbook, messages and newsletter.", "Un studio pour la marque, qui y gère commandes, produits, stock, lookbook, messages et newsletter."),
+      t("A versioned API that recalculates prices, stock and fees on the server.", "Une API versionnée qui recalcule les prix, le stock et les frais côté serveur."),
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "React Three Fiber", "GSAP", "Supabase", "Prisma"],
-    link: { href: "https://www.bxller.store/en", label: "Visit bxller.store" },
+    link: { href: t("https://www.bxller.store/en", "https://www.bxller.store/fr"), label: t("Visit bxller.store", "Visiter bxller.store") },
     theme: { background: "#120506", text: "#ffffff", dark: true },
     desktop: [
-      shot("bxller-product", "BXLLER product page with a T-shirt rotating in 3D", "Product page: drag the T-shirt to turn it, then switch between front and back."),
-      shot("bxller-home", "BXLLER home page with a bible verse in large condensed letters", "The home page opens on the verse behind the brand."),
-      shot("bxller-collection", "Sacred Bloodline collection with three white T-shirts", "Sacred Bloodline, one of the collections, with several views of each piece."),
-      shot("bxller-about", "BXLLER story page", "The story page, with the lookbook managed from the studio."),
+      shot("bxller-product", t("BXLLER product page with a T-shirt rotating in 3D", "Page produit BXLLER avec un T-shirt qui tourne en 3D"), t("Product page: drag the T-shirt to turn it, then switch between front and back.", "Page produit : on fait glisser le T-shirt pour le tourner, puis on passe de la face au dos.")),
+      shot("bxller-home", t("BXLLER home page with a bible verse in large condensed letters", "Page d'accueil BXLLER avec un verset biblique en grandes lettres étroites"), t("The home page opens on the verse behind the brand.", "La page d'accueil s'ouvre sur le verset qui a inspiré la marque.")),
+      shot("bxller-collection", t("Sacred Bloodline collection with three white T-shirts", "Collection Sacred Bloodline avec trois T-shirts blancs"), t("Sacred Bloodline, one of the collections, with several views of each piece.", "Sacred Bloodline, l'une des collections, avec plusieurs vues de chaque pièce.")),
+      shot("bxller-about", t("BXLLER story page", "Page de l'histoire de BXLLER"), t("The story page, with the lookbook managed from the studio.", "La page de l'histoire de la marque, avec le lookbook géré depuis le studio.")),
     ],
     mobile: [
-      shot("bxller-m-product", "BXLLER product page on a phone", "Product page"),
-      shot("bxller-m-home", "BXLLER home page on a phone", "Home"),
-      shot("bxller-m-shop", "BXLLER shop filters on a phone", "Shop and filters"),
+      shot("bxller-m-product", t("BXLLER product page on a phone", "Page produit BXLLER sur téléphone"), t("Product page", "Page produit")),
+      shot("bxller-m-home", t("BXLLER home page on a phone", "Page d'accueil BXLLER sur téléphone"), t("Home", "Accueil")),
+      shot("bxller-m-shop", t("BXLLER shop filters on a phone", "Filtres de la boutique BXLLER sur téléphone"), t("Shop and filters", "Boutique et filtres")),
     ],
   },
   {
     slug: "testify",
     name: "Testify",
-    kind: "Web service",
-    summary: "Gives Android developers the real testers Google asks for before an app can be published.",
+    kind: t("Web service", "Service web"),
+    summary: t("Gives Android developers the real testers Google asks for before an app can be published.", "Fournit aux développeurs Android les vrais testeurs que Google exige avant de publier une application."),
     intro:
-      "Google asks new personal developer accounts to run a closed test with at least 12 testers for 14 days. Testify provides 25 testers, follows them for 16 days and takes payment by Mobile Money.",
+      t("Google asks new personal developer accounts to run a closed test with at least 12 testers for 14 days. Testify provides 25 testers, follows them for 16 days and takes payment by Mobile Money.", "Google demande aux nouveaux comptes développeur personnels un test fermé avec au moins 12 testeurs pendant 14 jours. Testify fournit 25 testeurs, les suit pendant 16 jours et accepte le paiement par Mobile Money."),
     built: [
-      "A site in English, French and Spanish, from landing page to legal pages.",
-      "A three-step order form for the test packs.",
-      "A client dashboard that shows the test day by day: active testers, app opens, bug report.",
-      "Separate spaces for testers, affiliates and the admin team.",
+      t("A site in English, French and Spanish, from landing page to legal pages.", "Un site en anglais, français et espagnol, de la page d'accueil aux pages légales."),
+      t("A three-step order form for the test packs.", "Un formulaire de commande en trois étapes pour les packs de test."),
+      t("A client dashboard that shows the test day by day: active testers, app opens, bug report.", "Un tableau de bord client qui montre le test jour par jour : testeurs actifs, ouvertures de l'application, rapport de bugs."),
+      t("Separate spaces for testers, affiliates and the admin team.", "Des espaces séparés pour les testeurs, les affiliés et l'équipe d'administration."),
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "HeroUI"],
-    link: { href: "https://tastify-six.vercel.app/en", label: "Visit Testify" },
+    link: { href: t("https://tastify-six.vercel.app/en", "https://tastify-six.vercel.app/fr"), label: t("Visit Testify", "Visiter Testify") },
     theme: { background: "#dcdafa", text: "#14113d", dark: false },
     desktop: [
-      shot("testify-dash", "Testify dashboard showing day 9 of 16 and 25 active testers", "The client dashboard: where the test stands today and what comes next."),
-      shot("testify-home", "Testify home page", "The home page states the problem and the answer in one sentence."),
-      shot("testify-how", "Testify how it works page", "How it works, from enrolment to production access."),
-      shot("testify-affiliate", "Testify affiliate program page", "The affiliate program, paid by Mobile Money."),
+      shot("testify-dash", t("Testify dashboard showing day 9 of 16 and 25 active testers", "Tableau de bord Testify au jour 9 sur 16, avec 25 testeurs actifs"), t("The client dashboard: where the test stands today and what comes next.", "Le tableau de bord client : où en est le test aujourd'hui et ce qui vient ensuite.")),
+      shot("testify-home", t("Testify home page", "Page d'accueil de Testify"), t("The home page states the problem and the answer in one sentence.", "La page d'accueil dit le problème et la réponse en une phrase.")),
+      shot("testify-how", t("Testify how it works page", "Page « Comment ça marche » de Testify"), t("How it works, from enrolment to production access.", "Comment ça marche, de l'inscription à l'accès en production.")),
+      shot("testify-affiliate", t("Testify affiliate program page", "Page du programme d'affiliation de Testify"), t("The affiliate program, paid by Mobile Money.", "Le programme d'affiliation, payé par Mobile Money.")),
     ],
     mobile: [
-      shot("testify-m-pricing", "Testify payment receipt on a phone", "Payment receipt"),
-      shot("testify-m-home", "Testify home page on a phone", "Home"),
+      shot("testify-m-pricing", t("Testify payment receipt on a phone", "Reçu de paiement Testify sur téléphone"), t("Payment receipt", "Reçu de paiement")),
+      shot("testify-m-home", t("Testify home page on a phone", "Page d'accueil de Testify sur téléphone"), t("Home", "Accueil")),
     ],
   },
   {
     slug: "elsie-kouloni",
     name: "Elsie Kouloni",
-    kind: "Portfolio",
-    summary: "A soft, handwritten portfolio for a graphic designer in Cotonou.",
+    kind: t("Portfolio", "Portfolio"),
+    summary: t("A soft, handwritten portfolio for a graphic designer in Cotonou.", "Un portfolio doux et manuscrit pour une graphiste de Cotonou."),
     intro:
-      "Elsie designs logos, posters and packaging. Her site had to look like her work: soft colours, a handwritten accent and small 3D objects that move as you scroll.",
+      t("Elsie designs logos, posters and packaging. Her site had to look like her work: soft colours, a handwritten accent and small 3D objects that move as you scroll.", "Elsie crée des logos, des affiches et des packagings. Son site devait ressembler à son travail : des couleurs douces, une touche manuscrite et de petits objets 3D qui bougent au défilement."),
     built: [
-      "Project pages laid out as case studies, with filters and search.",
-      "A services page with clear prices and 3D panels to browse them.",
-      "A private dashboard for projects, services, testimonials and messages.",
-      "Structured data and social previews on every page, so the work is easy to find and share.",
+      t("Project pages laid out as case studies, with filters and search.", "Des pages projet présentées comme des études de cas, avec filtres et recherche."),
+      t("A services page with clear prices and 3D panels to browse them.", "Une page de services avec des prix clairs et des panneaux 3D pour les parcourir."),
+      t("A private dashboard for projects, services, testimonials and messages.", "Un tableau de bord privé pour les projets, les services, les témoignages et les messages."),
+      t("Structured data and social previews on every page, so the work is easy to find and share.", "Des données structurées et des aperçus pour les réseaux sociaux sur chaque page, pour que son travail soit facile à trouver et à partager."),
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "React Three Fiber", "Motion", "Lenis"],
-    link: { href: "https://elsie-kouloni.vercel.app/", label: "Visit Elsie's site" },
+    link: { href: "https://elsie-kouloni.vercel.app/", label: t("Visit Elsie's site", "Visiter le site d'Elsie") },
     theme: { background: "#f8d5de", text: "#43101f", dark: false },
     desktop: [
-      shot("elsie-services", "Services page of Elsie Kouloni with posters in 3D", "Services, with her work standing next to the text in 3D."),
-      shot("elsie-home", "Home page of Elsie Kouloni", "The home page mixes a serif with her handwriting."),
-      shot("elsie-projects", "Projects page with filters", "All projects, filtered by type of work."),
-      shot("elsie-about", "About page of Elsie Kouloni", "The about page."),
+      shot("elsie-services", t("Services page of Elsie Kouloni with posters in 3D", "Page des services d'Elsie Kouloni avec des affiches en 3D"), t("Services, with her work standing next to the text in 3D.", "Les services, avec ses créations en 3D à côté du texte.")),
+      shot("elsie-home", t("Home page of Elsie Kouloni", "Page d'accueil d'Elsie Kouloni"), t("The home page mixes a serif with her handwriting.", "La page d'accueil mêle une police à empattements et son écriture manuscrite.")),
+      shot("elsie-projects", t("Projects page with filters", "Page des projets avec filtres"), t("All projects, filtered by type of work.", "Tous les projets, filtrés par type de travail.")),
+      shot("elsie-about", t("About page of Elsie Kouloni", "Page « À propos » d'Elsie Kouloni"), t("The about page.", "La page « À propos ».")),
     ],
     mobile: [
-      shot("elsie-m-services", "Services page on a phone", "Services"),
-      shot("elsie-m-home", "Home page on a phone", "Home"),
+      shot("elsie-m-services", t("Services page on a phone", "Page des services sur téléphone"), t("Services", "Services")),
+      shot("elsie-m-home", t("Home page on a phone", "Page d'accueil sur téléphone"), t("Home", "Accueil")),
     ],
   },
   {
     slug: "animation-foot",
     name: "Animation Foot",
-    kind: "Mobile app",
-    summary: "Football clubs publish their tournaments, teams find one nearby. Live on Google Play.",
+    kind: t("Mobile app", "Application mobile"),
+    summary: t("Football clubs publish their tournaments, teams find one nearby. Live on Google Play.", "Les clubs de football publient leurs tournois, les équipes en trouvent un près de chez elles. Disponible sur Google Play."),
     intro:
-      "Animation Foot already had a WordPress site listing football tournaments in France. The app brings the same tournaments to the phone, and clubs can submit theirs from it.",
+      t("Animation Foot already had a WordPress site listing football tournaments in France. The app brings the same tournaments to the phone, and clubs can submit theirs from it.", "Animation Foot avait déjà un site WordPress qui recense les tournois de football en France. L'application apporte les mêmes tournois sur le téléphone, et les clubs peuvent y proposer les leurs."),
     built: [
-      "The mobile app in React Native, styled with NativeWind.",
-      "Search by region, department, category and date.",
-      "A small WordPress plugin that exposes the events through an API and keeps the app and the site in sync.",
-      "Builds and store releases with Expo Application Services.",
+      t("The mobile app in React Native, styled with NativeWind.", "L'application mobile en React Native, stylée avec NativeWind."),
+      t("Search by region, department, category and date.", "La recherche par région, département, catégorie et date."),
+      t("A small WordPress plugin that exposes the events through an API and keeps the app and the site in sync.", "Un petit plugin WordPress qui expose les événements via une API et garde l'application et le site synchronisés."),
+      t("Builds and store releases with Expo Application Services.", "Les builds et les publications sur les stores avec Expo Application Services."),
     ],
     stack: ["React Native", "Expo", "NativeWind", "WordPress", "PHP"],
     link: {
       href: "https://play.google.com/store/apps/details?id=com.footanimation.app",
-      label: "See it on Google Play",
+      label: t("See it on Google Play", "Voir sur Google Play"),
     },
     theme: { background: "#1c2a5e", text: "#ffffff", dark: true },
     desktop: [],
     mobile: [
-      shot("animation-foot-m-list", "Tournament search with filters", "Search and filters"),
-      shot("animation-foot-m-home", "Animation Foot home screen", "Latest tournaments"),
-      shot("animation-foot-m-date", "Date picker in Animation Foot", "Choosing a date"),
+      shot("animation-foot-m-list", t("Tournament search with filters", "Recherche de tournois avec filtres"), t("Search and filters", "Recherche et filtres")),
+      shot("animation-foot-m-home", t("Animation Foot home screen", "Écran d'accueil d'Animation Foot"), t("Latest tournaments", "Derniers tournois")),
+      shot("animation-foot-m-date", t("Date picker in Animation Foot", "Sélecteur de date dans Animation Foot"), t("Choosing a date", "Choix d'une date")),
     ],
   },
 ];
@@ -153,14 +155,14 @@ export interface CatalogueItem {
   link?: { href: string; label: string };
 }
 
-const visit = (href: string, label = "Visit the site") => ({ href, label });
+const visit = (href: string, label: Text = t("Visit the site", "Visiter le site")) => ({ href, label });
 
-export const CATALOGUE: CatalogueItem[] = [
+const CATALOGUE = [
   ...PROJECTS.map((p) => ({
     id: p.slug,
     name: p.name,
     kind: p.kind,
-    group: "Products" as const,
+    group: "Products",
     text: p.summary,
     stack: p.stack.join(", "),
     page: `/projects/${p.slug}`,
@@ -169,72 +171,78 @@ export const CATALOGUE: CatalogueItem[] = [
   {
     id: "izysell",
     name: "IzySell",
-    kind: "Marketplace, client project",
+    kind: t("Marketplace, client project", "Marketplace, projet client"),
     group: "Products",
-    text: "A marketplace for digital products, with mobile payments through Moneroo and automatic emails for each order.",
+    text: t("A marketplace for digital products, with mobile payments through Moneroo and automatic emails for each order.", "Une marketplace de produits numériques, avec paiement mobile via Moneroo et emails automatiques à chaque commande."),
     stack: "Laravel, Next.js, Moneroo",
   },
   {
     id: "h-calendar",
     name: "H-Calendar",
-    kind: "Web app",
+    kind: t("Web app", "Application web"),
     group: "Products",
-    text: "Timetables for the students of HECM University, in one shared calendar.",
+    text: t("Timetables for the students of HECM University, in one shared calendar.", "Les emplois du temps des étudiants de l'université HECM, dans un seul calendrier partagé."),
     stack: "React, Tailwind CSS, Appwrite",
     link: visit("https://hecm-calendar.netlify.app/"),
   },
   {
     id: "code-sweep",
     name: "Code Sweep",
-    kind: "VS Code extension",
+    kind: t("VS Code extension", "Extension VS Code"),
     group: "Tools",
-    text: "Removes comments and debug logs from your code in one click.",
+    text: t("Removes comments and debug logs from your code in one click.", "Supprime en un clic les commentaires et les logs de débogage de votre code."),
     stack: "TypeScript, VS Code API",
-    link: visit("https://marketplace.visualstudio.com/items?itemName=prince0xdev.codesweep", "Install it"),
+    link: visit("https://marketplace.visualstudio.com/items?itemName=prince0xdev.codesweep", t("Install it", "L'installer")),
   },
   {
     id: "youtube-card",
     name: "YouTube Thumbnail Generator",
-    kind: "Web tool",
+    kind: t("Web tool", "Outil web"),
     group: "Tools",
-    text: "Paste a video link, style the card, then copy or download it.",
+    text: t("Paste a video link, style the card, then copy or download it.", "Collez le lien d'une vidéo, personnalisez la carte, puis copiez-la ou téléchargez-la."),
     stack: "Next.js, Tailwind CSS, YouTube API",
-    link: visit("https://yt-thumbnail-generator.netlify.app/", "Try it"),
+    link: visit("https://yt-thumbnail-generator.netlify.app/", t("Try it", "L'essayer")),
   },
   {
     id: "tokena",
     name: "Tokena",
-    kind: "Dashboard",
+    kind: t("Dashboard", "Tableau de bord"),
     group: "Practice",
-    text: "A finance dashboard, coded from a design for the Figma To Code challenge.",
+    text: t("A finance dashboard, coded from a design for the Figma To Code challenge.", "Un tableau de bord financier, codé à partir d'une maquette pour le défi Figma To Code."),
     stack: "Next.js, Tailwind CSS",
     link: visit("https://figma2code-week3-ed2.vercel.app/"),
   },
   {
     id: "ballamas",
     name: "Ballamas",
-    kind: "Online store",
+    kind: t("Online store", "Boutique en ligne"),
     group: "Practice",
-    text: "A clothing shop with its checkout, coded for the Figma To Code challenge.",
+    text: t("A clothing shop with its checkout, coded for the Figma To Code challenge.", "Une boutique de vêtements avec sa page de paiement, codée pour le défi Figma To Code."),
     stack: "Next.js, Tailwind CSS",
     link: visit("https://figma2-code-week2-ed2.vercel.app/"),
   },
   {
     id: "nft",
-    name: "NFT website",
-    kind: "Landing page",
+    name: t("NFT website", "Site NFT"),
+    kind: t("Landing page", "Page d'accueil produit"),
     group: "Practice",
-    text: "My first week of the Figma To Code challenge: a landing page for an NFT collection.",
+    text: t("My first week of the Figma To Code challenge: a landing page for an NFT collection.", "Ma première semaine du défi Figma To Code : une page d'accueil pour une collection NFT."),
     stack: "Next.js, Tailwind CSS",
     link: visit("https://figma-to-code-challeenge-week1-by-prince-ekpinse.vercel.app/"),
   },
   {
     id: "virtual-r",
     name: "VirtualR",
-    kind: "Landing page",
+    kind: t("Landing page", "Page d'accueil produit"),
     group: "Practice",
-    text: "A landing page for a virtual reality product.",
+    text: t("A landing page for a virtual reality product.", "Une page d'accueil pour un produit de réalité virtuelle."),
     stack: "Next.js, Tailwind CSS",
     link: visit("https://virtual-r-by-prince-ekpinse.vercel.app/"),
   },
 ];
+
+const PROJECTS_BY_LANG: Record<Lang, Project[]> = { en: localize(PROJECTS, "en"), fr: localize(PROJECTS, "fr") };
+const CATALOGUE_BY_LANG: Record<Lang, CatalogueItem[]> = { en: localize(CATALOGUE, "en"), fr: localize(CATALOGUE, "fr") };
+
+export const getProjects = (lang: Lang) => PROJECTS_BY_LANG[lang];
+export const getCatalogue = (lang: Lang) => CATALOGUE_BY_LANG[lang];

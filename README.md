@@ -18,6 +18,7 @@ Live at [prince0xdev.vercel.app](https://prince0xdev.vercel.app).
 - **Project pages.** Each featured project has its own page, with screenshots, what was built and the stack.
 - **Experience, profile and contact form.**
 - **A blog** written in MDX, in French.
+- **English and French.** English has no prefix, French lives under `/fr`. Someone arriving on the home page is sent to the language of their browser.
 
 ## 3D on a small data plan
 
@@ -71,7 +72,8 @@ npm run build
 
 | To change | Edit |
 | --- | --- |
-| Name, title, experience, education, links | `data/resume.tsx` |
+| Name, title, experience, education, links | `data/resume.ts` |
+| Buttons, titles and form texts | `data/messages.ts` |
 | Projects and their pages | `data/projects.ts` |
 | Pictures of the projects pile (1200 x 800) | `public/wall/` |
 | Project screenshots | `public/projects/` |
@@ -80,6 +82,8 @@ npm run build
 | Articles | `app/blog/posts/*.mdx` |
 
 The home page lays out four featured projects. To feature a different number, also update `components/ProjectsSection.tsx`.
+
+Every text is written in both languages side by side, as `t("English", "Français")`. TypeScript refuses a text with only one of them.
 
 An article starts with this header:
 
@@ -99,7 +103,8 @@ app/                  Pages, blog and contact API
 components/hero/      3D relief: height map, shaders, scene and fallback
 components/three-d/   CSS 3D screens, logos and pile of prints
 components/           Page sections
-data/                 Site content
+data/                 Site content, in English and French
+proxy.ts              Language routing
 ```
 
 ## Contact

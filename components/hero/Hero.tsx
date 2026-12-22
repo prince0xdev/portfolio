@@ -1,9 +1,14 @@
 import Image from "next/image";
-import { DATA } from "@/data/resume";
+import { RESUME } from "@/data/links";
+import { getMessages } from "@/data/messages";
+import { getProfile } from "@/data/resume";
+import type { Lang } from "@/lib/i18n";
 import { Relief } from "./Relief";
 
-export default function Hero() {
-  const [firstName, lastName] = DATA.name.split(" ");
+export default function Hero({ lang }: { lang: Lang }) {
+  const { name, location, tagline } = getProfile(lang);
+  const text = getMessages(lang).hero;
+  const [firstName, lastName] = name.split(" ");
 
   return (
     <section className="relative flex min-h-svh flex-col overflow-x-clip md:justify-center">
@@ -16,31 +21,39 @@ export default function Hero() {
             height={44}
             className="size-11 rounded-full object-cover"
           />
-          <p className="text-sm text-muted-foreground">{DATA.location}</p>
+          <p className="text-sm text-muted-foreground">{location}</p>
         </div>
 
-        <h1 className="hero-rise mt-5 text-[clamp(3.6rem,18vw,5.5rem)] leading-[0.88] font-semibold tracking-[-0.045em] [animation-delay:60ms] md:mt-7 md:text-[clamp(5.5rem,10.5vw,10rem)]">
+        <h1 className="hero-rise mt-5 text-[clamp(3rem,15vw,5rem)] leading-[0.88] font-semibold tracking-[-0.045em] [animation-delay:60ms] md:mt-7 md:text-[clamp(5.5rem,10.5vw,10rem)]">
           {firstName}
           <br />
           {lastName}
         </h1>
 
         <p className="hero-rise mt-5 max-w-[27rem] text-base leading-relaxed text-pretty text-foreground/75 [animation-delay:120ms] md:mt-8 md:text-lg">
-          {DATA.tagline}
+          {tagline}
         </p>
 
-        <div className="hero-rise pointer-events-auto mt-6 flex w-fit flex-wrap gap-3 [animation-delay:180ms] md:mt-9">
+        <div className="hero-rise pointer-events-auto mt-6 flex w-fit flex-wrap gap-1.5 sm:gap-3 [animation-delay:180ms] md:mt-9">
           <a
             href="#projects"
-            className="rounded-xl bg-foreground px-5 py-3 text-sm font-medium text-background transition-colors hover:bg-amber-500 hover:text-neutral-950 md:px-6 md:text-base"
+            className="rounded-xl bg-foreground px-3 py-3 sm:px-5 text-sm font-medium text-background transition-colors hover:bg-amber-500 hover:text-neutral-950 md:px-6 md:text-base"
           >
-            See my projects
+            {text.projects}
+          </a>
+          <a
+            href={RESUME}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl bg-[#ffb02e] px-3 py-3 sm:px-5 text-sm font-medium transition-colors hover:bg-[#ffc154] md:px-6 md:text-base"
+          >
+            {text.resume}
           </a>
           <a
             href="#contact"
-            className="rounded-xl border border-foreground/25 px-5 py-3 text-sm font-medium transition-colors hover:border-foreground md:px-6 md:text-base"
+            className="rounded-xl border border-foreground/25 px-3 py-3 sm:px-5 text-sm font-medium transition-colors hover:border-foreground md:px-6 md:text-base"
           >
-            Get in touch
+            {text.contact}
           </a>
         </div>
       </div>

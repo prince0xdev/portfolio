@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import type { Lang } from "@/lib/i18n";
 
 type Metadata = {
   title: string;
@@ -55,32 +56,10 @@ export const getBlogPosts = () => {
   );
 };
 
-export const formatDate = (date: string, includeRelative = false) => {
-  const currentDate = new Date();
-  const safeDate = date.includes("T") ? date : `${date}T00:00:00`;
-  const targetDate = new Date(safeDate);
-
-  const yearsAgo = currentDate.getFullYear() - targetDate.getFullYear();
-  const monthsAgo = currentDate.getMonth() - targetDate.getMonth();
-  const daysAgo = currentDate.getDate() - targetDate.getDate();
-
-  let formattedDate = "";
-
-  if (yearsAgo > 0) {
-    formattedDate = `${yearsAgo}y ago`;
-  } else if (monthsAgo > 0) {
-    formattedDate = `${monthsAgo}mo ago`;
-  } else if (daysAgo > 0) {
-    formattedDate = `${daysAgo}d ago`;
-  } else {
-    formattedDate = "Today";
-  }
-
-  const fullDate = targetDate.toLocaleString("en-US", {
+export const formatDate = (date: string, lang: Lang) =>
+  new Date(`${date.slice(0, 10)}T00:00:00Z`).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US", {
+    year: "numeric",
     month: "long",
     day: "numeric",
-    year: "numeric",
+    timeZone: "UTC",
   });
-
-  return includeRelative ? `${fullDate} (${formattedDate})` : fullDate;
-};

@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation'
 import { CustomMDX } from '@/components/mdx'
 import { formatDate, getBlogPosts } from '@/app/blog/utils'
-import { baseUrl } from '@/app/sitemap'
+import { SITE_URL as baseUrl } from '@/data/links'
+import { asLang } from '@/lib/i18n'
 
 export async function generateStaticParams() {
   const posts = getBlogPosts()
@@ -33,6 +34,8 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description,
+    // Articles exist in French only: one address for both versions of the site.
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       title,
       description,
@@ -51,7 +54,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function Blog({ params }) {
-  const { slug } = await params
+  const { slug, lang } = await params
   const post = getBlogPosts().find((post) => post.slug === slug)
 
   if (!post) {
@@ -82,15 +85,15 @@ export default async function Blog({ params }) {
           }),
         }}
       />
-      <h1 className="title font-semibold text-2xl tracking-tighter">
+      <h1 lang="fr" className="title font-semibold text-2xl tracking-tighter">
         {post.metadata.title}
       </h1>
       <div className="flex justify-between items-center mt-2 mb-8 text-sm">
         <p className="text-sm text-neutral-600">
-          {formatDate(post.metadata.publishedAt)}
+          {formatDate(post.metadata.publishedAt, asLang(lang))}
         </p>
       </div>
-      <article className="prose text-justify">
+      <article lang="fr" className="prose text-justify">
         <CustomMDX source={post.content} />
       </article>
     </section>
