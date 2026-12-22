@@ -182,6 +182,33 @@ const PROJECTS = [
       android("animation-foot-m-date", t("Date picker in Animation Foot", "Sélecteur de date dans Animation Foot"), t("Choosing a date", "Choix d'une date")),
     ],
   },
+  {
+    slug: "portfolio",
+    name: t("This portfolio", "Ce portfolio"),
+    kind: t("Personal site", "Site personnel"),
+    summary: t("The site you are on: my initials carved in clay, inspired by the bas-reliefs of Abomey.", "Le site où vous êtes : mes initiales sculptées dans l'argile, inspirées des bas-reliefs d'Abomey."),
+    intro:
+      t("Yes, you are already on it. I wanted a site that looks like where I come from, so it opens on a clay relief like those on the palaces of Abomey, with my initials on it.", "Oui, vous êtes déjà dessus. Je voulais un site qui ressemble à l'endroit d'où je viens : il s'ouvre donc sur un relief en argile, comme ceux des palais d'Abomey, avec mes initiales dessus."),
+    built: [
+      t("A 3D relief drawn entirely in code. The light follows the pointer, and the 36 tiles turn over when you scroll or click.", "Un relief 3D dessiné entièrement en code. La lumière suit le pointeur, et les 36 carreaux se retournent au défilement ou au clic."),
+      t("A still picture instead of 3D when data saver is on, on slow networks or on phones with little memory.", "Une image fixe à la place de la 3D si l'économiseur de données est activé, si le réseau est lent ou si le téléphone a peu de mémoire."),
+      t("A pile of projects to leaf through: each scroll throws the top picture away.", "Une pile de projets à feuilleter : chaque défilement fait partir l'image du dessus."),
+      t("The whole site in English and French, with a full-screen menu to go anywhere in two taps.", "Tout le site en français et en anglais, avec un menu plein écran pour aller partout en deux gestes."),
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "OGL", "GLSL", "Lenis"],
+    link: { href: "https://github.com/prince0xdev/portfolio", label: t("See the code on GitHub", "Voir le code sur GitHub") },
+    theme: { background: "#ffb02e", text: "#0a0a0a", dark: false },
+    desktop: [
+      laptop("portfolio-menu", t("Full-screen amber menu with the sections and pages", "Menu ambre en plein écran avec les sections et les pages"), t("The menu grows out of its button and leads everywhere.", "Le menu grandit depuis son bouton et mène partout.")),
+      shot("portfolio-home", t("Home page of this portfolio with the initials PE carved in clay", "Page d'accueil de ce portfolio avec les initiales PE sculptées dans l'argile"), t("The home page.", "La page d'accueil.")),
+      shot("portfolio-deck", t("Projects page with a pile of pictures", "Page des projets avec une pile d'images"), t("All my projects in one pile. Scrolling turns them over.", "Tous mes projets dans une seule pile. On les feuillette en faisant défiler.")),
+    ],
+    mobile: [
+      iphone("portfolio-m-home", t("Home page of this portfolio on a phone", "Page d'accueil de ce portfolio sur téléphone"), t("Home", "Accueil")),
+      iphone("portfolio-m-menu", t("Menu of this portfolio on a phone", "Menu de ce portfolio sur téléphone"), t("Menu", "Menu")),
+      iphone("portfolio-m-deck", t("Pile of projects on a phone", "Pile de projets sur téléphone"), t("Projects", "Projets")),
+    ],
+  },
 ];
 
 export type Group = "Products" | "Tools" | "Practice";

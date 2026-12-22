@@ -23,7 +23,7 @@ Live at [prince0xdev.vercel.app](https://prince0xdev.vercel.app).
 
 ## 3D on a small data plan
 
-The home page weighs about 530 KB on a phone, scrolled to the end, 3D included.
+The home page weighs about 760 KB on a phone, scrolled to the end, 3D included.
 
 - The relief is drawn in code and rendered with [OGL](https://github.com/oframe/ogl). There is no 3D model to download.
 - The 3D code loads after the page itself, and rendering stops when the relief is off screen.
@@ -83,7 +83,7 @@ npm run build
 | Resume | The Google Doc linked in `next.config.ts`, served at `/resume` |
 | Articles | `app/blog/posts/*.mdx` |
 
-The home page lays out five featured projects. To feature a different number, also update `components/ProjectsSection.tsx`.
+The home page lays out six featured projects. To feature a different number, also update `components/ProjectsSection.tsx`.
 
 Every text is written in both languages side by side, as `t("English", "Français")`. TypeScript refuses a text with only one of them.
 

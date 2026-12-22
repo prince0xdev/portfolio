@@ -44,7 +44,7 @@ function Panel({ project, lang, wide, flip }: { project: Project; lang: Lang; wi
 
 export default function ProjectsSection({ lang }: { lang: Lang }) {
   const text = getMessages(lang).projects;
-  const [first, second, third, fourth, last] = getProjects(lang);
+  const [first, second, third, fourth, fifth, last] = getProjects(lang);
   return (
     <section id="projects" className="scroll-mt-4 pt-16 md:pt-24">
       <ScrollWord>{text.title}</ScrollWord>
@@ -54,7 +54,8 @@ export default function ProjectsSection({ lang }: { lang: Lang }) {
         <Panel lang={lang} project={second} />
         <Panel lang={lang} project={third} />
         <Panel lang={lang} project={fourth} wide flip />
-        <Panel lang={lang} project={last} wide />
+        <Panel lang={lang} project={fifth} />
+        <Panel lang={lang} project={last} />
       </div>
 
       <Tilt className="mt-4 md:mt-6">
