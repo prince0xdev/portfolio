@@ -13,12 +13,6 @@ export const href = (lang: Lang, path: string) => (lang === "en" ? path : path =
 /** The same page without its language prefix. */
 export const withoutLang = (pathname: string) => pathname.replace(/^\/(en|fr)(?=\/|$)/, "") || "/";
 
-/** Canonical and hreflang links for a page that exists in every language. */
-export const alternates = (lang: Lang, path: string) => ({
-  canonical: href(lang, path),
-  languages: { en: href("en", path), fr: href("fr", path), "x-default": path },
-});
-
 /** Non-breaking spaces where French needs them: "Bonjour !", "45 Ko", "10 000". */
 export const typeset = (text: string) =>
   text

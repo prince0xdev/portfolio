@@ -3,7 +3,10 @@ import Header from "@/components/layout/Header";
 import { ScrollWord } from "@/components/ScrollWord";
 import { fill, getMessages } from "@/data/messages";
 import { getCatalogue } from "@/data/projects";
-import { alternates, asLang, href } from "@/lib/i18n";
+import { JsonLd } from "@/components/JsonLd";
+import { asLang } from "@/lib/i18n";
+import { projectsSchema } from "@/lib/schema";
+import { pageMetadata, samePath } from "@/lib/seo";
 import { Catalogue } from "./Catalogue";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -11,15 +14,7 @@ type Props = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = asLang((await params).lang);
   const text = getMessages(lang).projects;
-  const title = `${text.metaTitle} | Prince Ekpinse`;
-  const description = text.metaDescription;
-  return {
-    title,
-    description,
-    alternates: alternates(lang, "/projects"),
-    openGraph: { title, description, url: href(lang, "/projects"), images: ["/opengraph.png"] },
-    twitter: { card: "summary_large_image", title, description, images: ["/opengraph.png"] },
-  };
+  return pageMetadata({ lang, paths: samePath("/projects"), title: text.metaTitle, description: text.metaDescription, share: "projects" });
 }
 
 export default async function ProjectsPage({ params }: Props) {
@@ -28,6 +23,7 @@ export default async function ProjectsPage({ params }: Props) {
   const items = getCatalogue(lang);
   return (
     <main className="overflow-x-clip">
+      <JsonLd data={projectsSchema(lang, text.title, items)} />
       <div className="page-width pt-6">
         <Header lang={lang} />
       </div>

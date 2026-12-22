@@ -9,6 +9,8 @@ type Metadata = {
   title: string;
   publishedAt: string;
   summary: string;
+  /** For search results, about 150 characters, when the summary is too long or too short. */
+  description?: string;
 };
 
 export interface Article extends Metadata {
@@ -35,6 +37,7 @@ function read(lang: Lang, file: string): Article {
     ...metadata,
     title: set(metadata.title),
     summary: set(metadata.summary),
+    description: metadata.description && set(metadata.description),
     slug: path.basename(file, ".mdx"),
     // The page already shows the title.
     content: body.replace(/^# .*\n/, ""),

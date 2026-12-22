@@ -10,8 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = paths.flatMap((path) =>
     LANGS.map((lang) => ({
       url: url(href(lang, path)),
-      lastModified: new Date().toISOString().split("T")[0],
-      alternates: { languages: { en: url(path), fr: url(href("fr", path)) } },
+      alternates: { languages: { en: url(path), fr: url(href("fr", path)), "x-default": url(path) } },
     })),
   );
   const dates = Object.fromEntries(getArticles("en").map((a) => [`/blog/${a.slug}`, a.publishedAt]));
@@ -19,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     LANGS.map((lang) => ({
       url: url(href(lang, paths[lang])),
       lastModified: dates[paths.en],
-      alternates: { languages: { en: url(paths.en), fr: url(href("fr", paths.fr)) } },
+      alternates: { languages: { en: url(paths.en), fr: url(href("fr", paths.fr)), "x-default": url(paths.en) } },
     })),
   );
   return [...pages, ...articles];

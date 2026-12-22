@@ -5,9 +5,11 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { formatDate, getArticlePaths, getArticles } from "@/app/blog/utils";
 import { ArticleCover, coverColour } from "@/components/ArticleCover";
 import { CustomMDX } from "@/components/mdx";
-import { SITE_URL } from "@/data/links";
 import { fill, getMessages } from "@/data/messages";
+import { JsonLd } from "@/components/JsonLd";
 import { asLang, href } from "@/lib/i18n";
+import { articleSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -19,17 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = asLang(rest.lang);
   const article = getArticles(lang).find((a) => a.slug === slug);
   if (!article) return {};
-  const path = `/blog/${slug}`;
-  const both = getArticlePaths().find((paths) => paths[lang] === path)!;
-  const { title, summary: description, publishedAt: publishedTime } = article;
-  const images = [`/covers/${article.id}.png`];
-  return {
-    title,
-    description,
-    alternates: { canonical: href(lang, path), languages: { en: href("en", both.en), fr: href("fr", both.fr), "x-default": both.en } },
-    openGraph: { title, description, type: "article", publishedTime, url: href(lang, path), images },
-    twitter: { card: "summary_large_image", title, description, images },
-  };
+  const paths = getArticlePaths().find((both) => both[lang] === `/blog/${slug}`)!;
+  const { title, publishedAt } = article;
+  return pageMetadata({ lang, paths, title, description: article.description ?? article.summary, share: `article-${article.id}`, publishedAt });
 }
 
 export default async function ArticlePage({ params }: Props) {
@@ -44,22 +38,7 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            headline: article.title,
-            inLanguage: lang,
-            datePublished: article.publishedAt,
-            description: article.summary,
-            image: `${SITE_URL}/covers/${article.id}.png`,
-            url: SITE_URL + href(lang, `/blog/${slug}`),
-            author: { "@type": "Person", name: "Prince Ekpinse", url: SITE_URL },
-          }),
-        }}
-      />
+      <JsonLd data={articleSchema(lang, article, text.title)} />
       <header style={{ backgroundColor: coverColour(article.id) }} className="overflow-hidden text-neutral-950">
         <div className="page-width grid items-center gap-x-10 pt-8 lg:min-h-[36rem] lg:grid-cols-12 lg:py-12">
           <div className="lg:col-span-7">

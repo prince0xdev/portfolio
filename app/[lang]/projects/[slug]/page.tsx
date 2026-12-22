@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { fill, getMessages } from "@/data/messages";
 import { getProjects } from "@/data/projects";
-import { alternates, asLang, href } from "@/lib/i18n";
+import { JsonLd } from "@/components/JsonLd";
+import { asLang, href } from "@/lib/i18n";
+import { projectSchema } from "@/lib/schema";
+import { pageMetadata, samePath } from "@/lib/seo";
 import { Picture } from "@/components/Picture";
 import { ScrollWord } from "@/components/ScrollWord";
 import { ProjectScene } from "@/components/three-d/Slab";
@@ -21,15 +24,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const projects = getProjects(lang);
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
-  const title = `${project.name} | Prince Ekpinse`;
-  const images = [`/wall/${project.picture ?? slug}.webp`];
-  return {
-    title,
-    description: project.summary,
-    alternates: alternates(lang, `/projects/${slug}`),
-    openGraph: { title, description: project.summary, url: href(lang, `/projects/${slug}`), images },
-    twitter: { card: "summary_large_image", title, description: project.summary, images },
-  };
+  const stack = fill(getMessages(lang).project.stack, { stack: project.stack.slice(0, 3).join(", ") });
+  const full = `${project.summary} ${stack}`;
+  return pageMetadata({
+    lang,
+    paths: samePath(`/projects/${slug}`),
+    title: `${project.name}, ${project.kind.split(",")[0].toLowerCase()} | Prince Ekpinse`,
+    // Search results cut a description after about 160 characters.
+    description: full.length > 160 ? project.summary : full,
+    share: `project-${slug}`,
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -44,6 +48,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main>
+      <JsonLd data={projectSchema(lang, project, getMessages(lang).projects.title)} />
       <Tilt>
         <header style={{ backgroundColor: project.theme.background, color: project.theme.text }} className="overflow-hidden">
           <div className="page-width grid items-center gap-x-8 pt-8 lg:min-h-svh lg:grid-cols-12 lg:pt-0">

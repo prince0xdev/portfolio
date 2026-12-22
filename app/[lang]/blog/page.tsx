@@ -5,18 +5,18 @@ import { ArticleCover, coverColour } from "@/components/ArticleCover";
 import Header from "@/components/layout/Header";
 import { ScrollWord } from "@/components/ScrollWord";
 import { fill, getMessages } from "@/data/messages";
-import { alternates, asLang, href, type Lang } from "@/lib/i18n";
+import { JsonLd } from "@/components/JsonLd";
+import { asLang, href, type Lang } from "@/lib/i18n";
+import { blogSchema } from "@/lib/schema";
+import { pageMetadata, samePath } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = asLang((await params).lang);
-  return {
-    title: "Blog | Prince Ekpinse",
-    description: getMessages(lang).blog.metaDescription,
-    alternates: alternates(lang, "/blog"),
-  };
+  const { metaTitle: title, metaDescription: description } = getMessages(lang).blog;
+  return pageMetadata({ lang, paths: samePath("/blog"), title, description, share: "blog" });
 }
 
 function Card({ article, lang, wide }: { article: Article; lang: Lang; wide?: boolean }) {
@@ -53,6 +53,7 @@ export default async function BlogPage({ params }: Props) {
   const articles = getArticles(lang);
   return (
     <>
+      <JsonLd data={blogSchema(lang, getMessages(lang).blog.title, getArticles(lang))} />
       <div className="page-width pt-6">
         <Header lang={lang} />
       </div>
