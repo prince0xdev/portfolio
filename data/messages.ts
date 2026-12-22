@@ -14,6 +14,10 @@ const MESSAGES = {
     sections: t("On the home page", "Sur l'accueil"),
     pages: t("Pages", "Pages"),
   },
+  header: {
+    available: t("Available for projects", "Disponible pour des projets"),
+    contact: t("Get in touch", "Me contacter"),
+  },
   hero: {
     projects: t("See my projects", "Voir mes projets"),
     resume: t("My resume", "Mon CV"),
