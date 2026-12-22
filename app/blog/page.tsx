@@ -1,5 +1,4 @@
-import { BlurFade } from '@/components/magicui/blur-fade'
-import { Separator } from '../../components/ui/separator'
+import { ScrollWord } from '@/components/ScrollWord'
 import { getBlogPosts } from './utils'
 import BlogList from '@/components/post'
 
@@ -11,13 +10,9 @@ export const metadata = {
 export default function Page() {
   
   const allBlogs = getBlogPosts()
-  console.log(allBlogs)
   return (
     <section>
-      <BlurFade>
-        <h1 className='text-xl pb-4'>My Blog</h1>
-      </BlurFade>
-      <Separator className='h-2 mb-4'/>
+      <ScrollWord as='h1' className='relative left-1/2 mb-6 w-screen -translate-x-1/2'>My blog</ScrollWord>
       <BlogList posts={allBlogs} />
     </section>
   )

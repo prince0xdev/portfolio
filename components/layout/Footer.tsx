@@ -13,7 +13,7 @@ import { Dock, DockIcon } from "../magicui/dock";
 export default function Footer() {
   return (
     <footer className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-24 flex items-end justify-center pb-4">
-      <Dock className="pointer-events-auto relative z-10 flex items-center px-2 h-12 rounded-full border border-border/60 bg-background/80 backdrop-blur-md shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_4px_24px_rgba(0,0,0,0.08)]">
+      <Dock className="pointer-events-auto relative z-10 flex items-center px-2 h-12 rounded-2xl border border-border/60 bg-background/80 backdrop-blur-md shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_4px_24px_rgba(0,0,0,0.08)]">
 
         {DATA.navbar.map((item) => (
           <DockIcon key={item.href}>

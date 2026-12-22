@@ -32,13 +32,13 @@ export default function Hero() {
         <div className="hero-rise pointer-events-auto mt-6 flex w-fit flex-wrap gap-3 [animation-delay:180ms] md:mt-9">
           <a
             href="#projects"
-            className="rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition-colors hover:bg-amber-500 hover:text-neutral-950 md:px-6 md:text-base"
+            className="rounded-xl bg-foreground px-5 py-3 text-sm font-medium text-background transition-colors hover:bg-amber-500 hover:text-neutral-950 md:px-6 md:text-base"
           >
             See my projects
           </a>
           <a
             href="#contact"
-            className="rounded-full border border-foreground/25 px-5 py-3 text-sm font-medium transition-colors hover:border-foreground md:px-6 md:text-base"
+            className="rounded-xl border border-foreground/25 px-5 py-3 text-sm font-medium transition-colors hover:border-foreground md:px-6 md:text-base"
           >
             Get in touch
           </a>

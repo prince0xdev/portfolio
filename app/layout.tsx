@@ -3,6 +3,7 @@ import {Outfit} from "next/font/google";
 import "./globals.css";
 import { DATA } from "@/data/resume";
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { SmoothScroll } from "@/components/SmoothScroll";
 import Footer from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/magicui/scroll-progress";
 import { Analytics } from '@vercel/analytics/next';
@@ -48,6 +49,7 @@ export default function RootLayout({
       <body
         className={`${outfit.className} relative overflow-x-clip bg-gray-100 antialiased`}
       >
+        <SmoothScroll />
         <ScrollProgress className="h-1" />
         <TooltipProvider>
           {children}

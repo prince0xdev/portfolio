@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
+import { ScrollWord } from "@/components/ScrollWord";
 import { ProjectScene } from "@/components/three-d/Slab";
 import { Tilt } from "@/components/three-d/Tilt";
 
@@ -52,7 +53,7 @@ export default async function ProjectPage({ params }: Props) {
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{ backgroundColor: project.theme.text, color: project.theme.background }}
-                  className="mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium transition-opacity hover:opacity-85"
+                  className="mt-8 inline-flex items-center gap-2 rounded-xl px-6 py-3.5 font-medium transition-opacity hover:opacity-85"
                 >
                   {project.link.label}
                   <ArrowUpRight className="size-4" />
@@ -66,9 +67,10 @@ export default async function ProjectPage({ params }: Props) {
         </header>
       </Tilt>
 
-      <section className="page-width grid gap-8 pt-20 md:pt-32 lg:grid-cols-12">
-        <h2 className="section-title lg:col-span-4">What I built</h2>
-        <div className="lg:col-span-8">
+      <section className="pt-20 md:pt-32">
+        <ScrollWord>What I built</ScrollWord>
+        <div className="page-width mt-4 grid md:mt-8 lg:grid-cols-12">
+        <div className="lg:col-span-9 lg:col-start-4">
           <ul className="border-b border-foreground/15">
             {project.built.map((item) => (
               <li key={item} className="border-t border-foreground/15 py-5 text-lg leading-relaxed text-pretty md:text-xl">{item}</li>
@@ -76,12 +78,15 @@ export default async function ProjectPage({ params }: Props) {
           </ul>
           <p className="mt-6 text-muted-foreground">Built with {project.stack.join(", ")}.</p>
         </div>
+        </div>
       </section>
 
       <section aria-label="Screenshots" className="page-width space-y-14 pt-20 md:space-y-24 md:pt-32">
         {project.desktop.slice(1).map((s) => (
           <figure key={s.src}>
-            <Image src={s.src} alt={s.alt} width={1440} height={900} sizes="(min-width: 1280px) 1200px, 94vw" className="w-full rounded-xl border border-foreground/10 md:rounded-2xl" />
+            <Tilt className="rise">
+              <Image src={s.src} alt={s.alt} width={1440} height={900} sizes="(min-width: 1280px) 1200px, 94vw" className="w-full rounded-xl shadow-[0_24px_60px_rgb(40_20_10/0.16)] md:rounded-2xl" />
+            </Tilt>
             <figcaption className="mt-4 text-muted-foreground">{s.caption}</figcaption>
           </figure>
         ))}

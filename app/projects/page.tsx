@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
+import { ScrollWord } from "@/components/ScrollWord";
 import { CATALOGUE } from "@/data/projects";
 import { Catalogue } from "./Catalogue";
 
@@ -16,11 +17,13 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main>
-      <div className="page-width pt-6 pb-8 md:pb-12">
+    <main className="overflow-x-clip">
+      <div className="page-width pt-6">
         <Header />
-        <h1 className="text-[clamp(4rem,15vw,12rem)] leading-[0.85] font-semibold tracking-[-0.055em]">Projects</h1>
-        <p className="mt-8 max-w-[34rem] text-lg leading-relaxed text-pretty text-foreground/75 md:mt-14 md:text-xl">
+      </div>
+      <ScrollWord as="h1">Projects</ScrollWord>
+      <div className="page-width pb-8 md:pb-12">
+        <p className="mt-4 max-w-[34rem] text-lg leading-relaxed text-pretty text-foreground/75 md:text-xl">
           {CATALOGUE.length} things I have built: products people use, small tools, and designs I coded to get better.
         </p>
       </div>

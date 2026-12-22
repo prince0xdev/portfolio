@@ -1,9 +1,14 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CATALOGUE, PROJECTS, type Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
+import { ScrollWord } from "@/components/ScrollWord";
 import { ProjectScene } from "./three-d/Slab";
 import { Tilt } from "./three-d/Tilt";
+
+/** Pictures fanned out behind the link to every project. */
+const FAN = ["h-calendar", "youtube-card", "virtual-r", "tokena"];
 
 function Panel({ project, wide }: { project: Project; wide?: boolean }) {
   const { theme } = project;
@@ -37,24 +42,35 @@ function Panel({ project, wide }: { project: Project; wide?: boolean }) {
 export default function ProjectsSection() {
   const [first, second, third, last] = PROJECTS;
   return (
-    <section id="projects" className="page-width scroll-mt-10 pt-20 md:pt-28">
-      <h2 className="section-title">Projects</h2>
-      <div className="mt-8 grid gap-4 md:mt-12 md:gap-6 lg:grid-cols-12">
+    <section id="projects" className="scroll-mt-4 pt-16 md:pt-24">
+      <ScrollWord>Projects</ScrollWord>
+      <div className="page-width">
+      <div className="mt-4 grid gap-4 md:mt-6 md:gap-6 lg:grid-cols-12">
         <Panel project={first} wide />
         <Panel project={second} />
         <Panel project={third} />
         <Panel project={last} wide />
       </div>
 
-      <Link
-        href="/projects"
-        className="group mt-4 flex items-center justify-between gap-6 rounded-3xl bg-[#a4452b] p-6 text-white outline-offset-4 focus-visible:outline-2 focus-visible:outline-amber-500 md:mt-6 md:p-10"
-      >
-        <span className="text-3xl font-semibold tracking-[-0.03em] text-balance md:text-5xl">
-          See all {CATALOGUE.length} projects
-        </span>
-        <ArrowRight className="size-9 shrink-0 text-[#ffb02e] transition-transform group-hover:translate-x-2 md:size-14" />
-      </Link>
+      <Tilt className="mt-4 md:mt-6">
+        <Link
+          href="/projects"
+          className="group relative flex flex-col overflow-hidden rounded-3xl bg-[#ffd98f] outline-offset-4 focus-visible:outline-2 focus-visible:outline-amber-500 lg:h-[24rem] lg:flex-row lg:items-center"
+        >
+          <span className="flex items-center justify-between gap-6 p-6 text-4xl leading-none font-semibold tracking-[-0.04em] text-balance md:p-10 md:text-6xl lg:w-[42%] lg:flex-col lg:items-start">
+            See all {CATALOGUE.length} projects
+            <ArrowRight className="size-10 shrink-0 transition-transform group-hover:translate-x-2 md:size-14" />
+          </span>
+          <span aria-hidden="true" className="fan relative block h-60 md:h-80 lg:h-full lg:flex-1">
+            {FAN.map((id, n) => (
+              <span key={id} className="fan-print" style={{ "--n": n } as React.CSSProperties}>
+                <Image src={`/wall/${id}.webp`} alt="" fill sizes="(min-width: 1024px) 440px, 58vw" className="object-cover object-top" />
+              </span>
+            ))}
+          </span>
+        </Link>
+      </Tilt>
+      </div>
     </section>
   );
 }

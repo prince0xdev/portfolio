@@ -31,7 +31,7 @@ export const PROJECTS: Project[] = [
     slug: "bxller",
     name: "BXLLER",
     kind: "Online store",
-    summary: "A Christian streetwear store where every T-shirt can be turned around in 3D, even on a small data plan.",
+    summary: "A Christian streetwear store where every shirt can be turned around in 3D, even on a small data plan.",
     intro:
       "BXLLER sells streetwear with a message. The store had to feel as bold as the clothes and still open quickly on a phone in Cotonou, so the 3D is computed in the browser instead of downloaded.",
     built: [
@@ -193,7 +193,7 @@ export const CATALOGUE: CatalogueItem[] = [
     link: visit("https://marketplace.visualstudio.com/items?itemName=prince0xdev.codesweep", "Install it"),
   },
   {
-    id: "youtube-thumbnail",
+    id: "youtube-card",
     name: "YouTube Thumbnail Generator",
     kind: "Web tool",
     group: "Tools",

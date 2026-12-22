@@ -8,12 +8,13 @@ Live at [prince0xdev.vercel.app](https://prince0xdev.vercel.app).
 
 | Projects | Project page |
 | --- | --- |
-| ![Projects section with the BXLLER panel](docs/projects.webp) | ![BXLLER project page](docs/project-page.webp) |
+| ![Projects page with the pile of prints](docs/projects.webp) | ![BXLLER project page](docs/project-page.webp) |
 
 ## What is on the site
 
 - **A 3D hero.** The initials PE as a clay relief, inspired by the bas-reliefs of Abomey. The light follows the pointer, and the 36 tiles flip to `</>` on scroll or on click.
-- **A projects page.** Every project on one wall of clay tiles: the tiles flip to show the project being read.
+- **A projects page.** Every project as a print in a pile: scrolling throws the top one away and shows the next.
+- **Scrolling with inertia.** [Lenis](https://github.com/darkroomengineering/lenis) smooths the wheel, and the giant titles slide sideways as you scroll.
 - **Project pages.** Each featured project has its own page, with screenshots, what was built and the stack.
 - **Experience, profile and contact form.**
 - **A blog** written in MDX, in French.
@@ -72,7 +73,7 @@ npm run build
 | --- | --- |
 | Name, title, experience, education, links | `data/resume.tsx` |
 | Projects and their pages | `data/projects.ts` |
-| Pictures of the projects wall (1200 x 800) | `public/wall/` |
+| Pictures of the projects pile (1200 x 800) | `public/wall/` |
 | Project screenshots | `public/projects/` |
 | Company logos | `public/logos/` |
 | Resume | The Google Doc linked in `next.config.ts`, served at `/resume` |
@@ -96,7 +97,7 @@ image: "https://example.com/cover.jpg"
 ```
 app/                  Pages, blog and contact API
 components/hero/      3D relief: height map, shaders, scene and fallback
-components/three-d/   CSS 3D screens, logos and tile wall
+components/three-d/   CSS 3D screens, logos and pile of prints
 components/           Page sections
 data/                 Site content
 ```

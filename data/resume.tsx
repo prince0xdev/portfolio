@@ -20,7 +20,12 @@ const work: Job[] = [
     title: "Data and Product Operations",
     period: "Oct 2026 – Present",
     about: "Online marketplace in Benin that delivers in Cotonou and Abomey-Calavi, with payment on delivery or online.",
-    highlights: [],
+    highlights: [
+      "Took part in the launch of Djolio and design products for the marketplace, which has already welcomed more than 10,000 visitors.",
+      "Build the tools that run logistics, payments and deliveries, including the apps used by delivery riders.",
+      "Build in-house BI tools to analyse the data, and automate recurring tasks.",
+      "Join scoping meetings and bring ideas for the product.",
+    ],
   },
   {
     company: "GoDjèli",
@@ -50,7 +55,7 @@ const work: Job[] = [
     href: "https://xedoapp.com/",
     logo: "/logos/xedo.webp",
     title: "Frontend Developer, remote",
-    period: "Started Aug 2024",
+    period: "Aug 2024 – Sep 2026",
     about: "Xèdo turns a WhatsApp catalogue into an online store.",
     highlights: [
       "Built the Xèdo catalogue app with Next.js on a NestJS API.",

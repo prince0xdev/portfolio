@@ -107,9 +107,6 @@
 
 /* Entrée du hero : CSS seul, le texte n'attend pas le JavaScript */
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
   .hero-rise {
     animation: hero-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
@@ -224,75 +221,86 @@
   }
 }
 
-/* Mur de tuiles de la page /projects : même terre et même ambre que le hero */
-.wall-stage {
-  perspective: 1600px;
-}
-.wall {
+/* Pile de tirages de la page /projects (components/three-d/PrintDeck.tsx) */
+.deck {
   position: relative;
-  transform-style: preserve-3d;
-  border: clamp(16px, 2.6vw, 34px) solid #a4452b;
-  border-image: url("/wall/frame.svg") 40 round;
-  background: #5c1f12;
-  background-clip: padding-box;
-  box-shadow: 0 34px 60px rgb(60 20 8 / 0.32);
-  transform: rotateX(calc(5deg - var(--rx, 0) * 5deg)) rotateY(calc(-9deg + var(--ry, 0) * 9deg));
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.wall-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
   aspect-ratio: 3 / 2;
-  transform-style: preserve-3d;
+  perspective: 1400px;
 }
-.wall-tile {
-  --t: 7px;
-  position: relative;
-  transform-style: preserve-3d;
-  transform: rotateY(calc(var(--turn, 0) * 180deg));
-  transition: transform 0.7s cubic-bezier(0.5, 0, 0.2, 1);
-  transition-delay: calc((var(--x) + var(--y)) * 45ms);
-}
-.wall-face,
-.wall-side {
+.deck-print {
   position: absolute;
   inset: 0;
-  backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #e4e2de;
+  box-shadow: 0 2px 6px rgb(40 20 10 / 0.12), 0 22px 44px rgb(40 20 10 / 0.2);
+  will-change: transform;
 }
-.wall-face {
-  background-color: #a4452b;
-  background-size: 600% 400%;
-  background-position: calc(var(--x) * 20%) calc(var(--y) * 100% / 3);
-  box-shadow: inset 0 0 0 0.5px rgb(40 12 6 / 0.35);
+
+/* Titres géants qui glissent au scroll : joints de tuiles comme le relief du hero */
+.scroll-word {
+  display: inline-block;
+  padding-block: 0.06em 0.2em;
+  padding-right: 0.06em;
+  font-size: clamp(4.1rem, 15vw, 17rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  color: transparent;
+  background:
+    linear-gradient(90deg, rgb(243 244 246 / 0.75) 1.5px, transparent 1.5px) 0 0 / 0.19em 100%,
+    linear-gradient(rgb(243 244 246 / 0.75) 1.5px, transparent 1.5px) 0 0 / 100% 0.19em,
+    var(--foreground);
+  background-clip: text;
+  -webkit-background-clip: text;
+  will-change: transform;
 }
-.wall-front {
-  background-image: var(--front);
-  transform: translateZ(var(--t));
-}
-.wall-back {
-  background-image: var(--back);
-  transform: rotateY(180deg) translateZ(var(--t));
-}
-.wall-side {
-  width: calc(var(--t) * 2);
-  background: #8a3520;
-}
-.wall-left {
-  left: calc(var(--t) * -1);
-  transform: rotateY(-90deg);
-}
-.wall-right {
-  left: auto;
-  right: calc(var(--t) * -1);
-  transform: rotateY(90deg);
-}
-@media (max-width: 1023px) {
-  .wall {
-    transform: rotateX(4deg);
+@media (max-width: 767px) {
+  /* Trop petit pour les joints : ils gêneraient la lecture. */
+  .scroll-word {
+    color: inherit;
+    background: none;
   }
-  .wall-tile {
-    --t: 4px;
-  }
+}
+
+/* Contact : le motif du relief, en ambre, glisse avec le scroll */
+.motif {
+  position: absolute;
+  inset: -20% 0;
+  background: url("/motif.svg") 50% 0 / clamp(320px, 40vw, 560px);
+  transform: translate3d(0, calc(var(--p, 0) * -14%), 0);
+}
+
+/* « See all » : des tirages en éventail, qui s'ouvre au scroll et au survol */
+.fan {
+  --open: calc(1 - max(0, var(--p, 0)) * 1.1);
+}
+.fan-print {
+  position: absolute;
+  bottom: -14%;
+  left: 50%;
+  width: 62%;
+  aspect-ratio: 3 / 2;
+  margin-left: -31%;
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: 0 14px 34px rgb(70 35 0 / 0.28);
+  transform-origin: 50% 170%;
+  transform: rotate(calc((var(--n) - 1.5) * 13deg * var(--open)));
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.group:hover .fan-print {
+  transform: translateY(-5%) rotate(calc((var(--n) - 1.5) * 16deg));
+}
+
+/* Captures qui se redressent en entrant dans l'écran */
+.rise {
+  perspective: 1400px;
+}
+.rise > * {
+  transform-origin: 50% 100%;
+  transform: rotateX(calc(max(0, var(--p, 0)) * 38deg)) scale(calc(1 - max(0, var(--p, 0)) * 0.12));
 }
 
 /* Logos d'entreprises en relief */
@@ -332,8 +340,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .scene,
-  .wall,
-  .wall-tile,
   .logo-body {
     transition: none;
   }

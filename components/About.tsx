@@ -1,10 +1,12 @@
+import { ScrollWord } from "@/components/ScrollWord";
 import { DATA } from "@/data/resume";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="page-width grid gap-8 pt-24 md:pt-36 lg:grid-cols-12">
-      <h2 className="section-title lg:col-span-4">About</h2>
-      <div className="lg:col-span-8">
+    <section id="about" className="pt-24 md:pt-36">
+      <ScrollWord>About me</ScrollWord>
+      <div className="page-width mt-4 grid md:mt-8 lg:grid-cols-12">
+      <div className="lg:col-span-9 lg:col-start-4">
         {DATA.about.map((text, i) => (
           <p key={text} className={i === 0 ? "text-2xl leading-snug font-medium tracking-tight text-pretty md:text-4xl" : "mt-6 max-w-[56ch] text-lg leading-relaxed text-muted-foreground"}>
             {text}
@@ -14,7 +16,7 @@ export default function AboutSection() {
           href="/resume"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-8 inline-flex rounded-full border border-foreground/25 px-6 py-3 font-medium transition-colors hover:border-foreground"
+          className="mt-8 inline-flex rounded-xl border border-foreground/25 px-6 py-3 font-medium transition-colors hover:border-foreground"
         >
           Read my resume (in French)
         </a>
@@ -49,6 +51,7 @@ export default function AboutSection() {
             ))}
           </div>
         </dl>
+      </div>
       </div>
     </section>
   );
