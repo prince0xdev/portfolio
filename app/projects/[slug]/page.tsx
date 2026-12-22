@@ -40,7 +40,7 @@ export default async function ProjectPage({ params }: Props) {
         <header style={{ backgroundColor: project.theme.background, color: project.theme.text }} className="overflow-hidden">
           <div className="page-width grid items-center gap-x-8 pt-8 lg:min-h-svh lg:grid-cols-12 lg:pt-0">
             <div className="lg:col-span-5">
-              <Link href="/#projects" className="inline-flex items-center gap-2 text-sm underline-offset-4 hover:underline">
+              <Link href="/projects" className="inline-flex items-center gap-2 text-sm underline-offset-4 hover:underline">
                 <ArrowLeft className="size-4" />
                 All projects
               </Link>

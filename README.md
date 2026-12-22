@@ -13,10 +13,10 @@ Live at [prince0xdev.vercel.app](https://prince0xdev.vercel.app).
 ## What is on the site
 
 - **A 3D hero.** The initials PE as a clay relief, inspired by the bas-reliefs of Abomey. The light follows the pointer, and the 36 tiles flip to `</>` on scroll or on click.
+- **A projects page.** Every project on one wall of clay tiles: the tiles flip to show the project being read.
 - **Project pages.** Each featured project has its own page, with screenshots, what was built and the stack.
 - **Experience, profile and contact form.**
 - **A blog** written in MDX, in French.
-- **Light theme, and a soft slate one.**
 
 ## 3D on a small data plan
 
@@ -34,7 +34,7 @@ To compare both versions, add `?3d=on` or `?3d=off` to the address of the home p
 | Part | Tools |
 | --- | --- |
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
-| Styles | Tailwind CSS 4, Radix UI, next-themes |
+| Styles | Tailwind CSS 4, Radix UI |
 | 3D | OGL, custom GLSL shaders, CSS 3D transforms |
 | Blog | MDX with next-mdx-remote, sugar-high |
 | Contact form | Mailzeet |
@@ -72,6 +72,7 @@ npm run build
 | --- | --- |
 | Name, title, experience, education, links | `data/resume.tsx` |
 | Projects and their pages | `data/projects.ts` |
+| Pictures of the projects wall (1200 x 800) | `public/wall/` |
 | Project screenshots | `public/projects/` |
 | Company logos | `public/logos/` |
 | Resume | The Google Doc linked in `next.config.ts`, served at `/resume` |
@@ -95,7 +96,7 @@ image: "https://example.com/cover.jpg"
 ```
 app/                  Pages, blog and contact API
 components/hero/      3D relief: height map, shaders, scene and fallback
-components/three-d/   CSS 3D screens and logos
+components/three-d/   CSS 3D screens, logos and tile wall
 components/           Page sections
 data/                 Site content
 ```

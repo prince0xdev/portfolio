@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { MORE_PROJECTS, PROJECTS, type Project } from "@/data/projects";
+import { ArrowRight } from "lucide-react";
+import { CATALOGUE, PROJECTS, type Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import { ProjectScene } from "./three-d/Slab";
 import { Tilt } from "./three-d/Tilt";
@@ -46,30 +46,15 @@ export default function ProjectsSection() {
         <Panel project={last} wide />
       </div>
 
-      <h3 className="mt-16 text-2xl font-semibold tracking-tight md:mt-24">More projects</h3>
-      <ul className="mt-6 grid gap-x-10 md:grid-cols-2">
-        {MORE_PROJECTS.map((p) => {
-          const row = (
-            <>
-              <span className="flex items-baseline justify-between gap-4">
-                <span className="text-lg font-medium">{p.name}</span>
-                {p.href && <ArrowUpRight className="size-4 shrink-0 self-center text-muted-foreground transition-colors group-hover:text-amber-600" />}
-              </span>
-              <span className="mt-1 block text-muted-foreground">{p.text}</span>
-              <span className="mt-1 block text-sm text-muted-foreground">{p.stack}</span>
-            </>
-          );
-          return (
-            <li key={p.name} className="border-t border-foreground/15">
-              {p.href ? (
-                <a href={p.href} target="_blank" rel="noopener noreferrer" className="group block py-5">{row}</a>
-              ) : (
-                <div className="py-5">{row}</div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      <Link
+        href="/projects"
+        className="group mt-4 flex items-center justify-between gap-6 rounded-3xl bg-[#a4452b] p-6 text-white outline-offset-4 focus-visible:outline-2 focus-visible:outline-amber-500 md:mt-6 md:p-10"
+      >
+        <span className="text-3xl font-semibold tracking-[-0.03em] text-balance md:text-5xl">
+          See all {CATALOGUE.length} projects
+        </span>
+        <ArrowRight className="size-9 shrink-0 text-[#ffb02e] transition-transform group-hover:translate-x-2 md:size-14" />
+      </Link>
     </section>
   );
 }

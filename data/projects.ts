@@ -138,11 +138,103 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const MORE_PROJECTS: { name: string; text: string; stack: string; href?: string }[] = [
-  { name: "IzySell", text: "Client marketplace for digital products, with mobile payments through Moneroo.", stack: "Laravel, Next.js" },
-  { name: "H-Calendar", text: "Timetables for the students of HECM University.", stack: "React, Appwrite", href: "https://hecm-calendar.netlify.app/" },
-  { name: "Code Sweep", text: "VS Code extension that removes comments and debug logs in one click.", stack: "TypeScript", href: "https://marketplace.visualstudio.com/items?itemName=prince0xdev.codesweep" },
-  { name: "YouTube Thumbnail Generator", text: "Turns a video link into a card you can style and download.", stack: "Next.js", href: "https://yt-thumbnail-generator.netlify.app/" },
-  { name: "Tokena", text: "Finance dashboard built for the Figma To Code challenge.", stack: "Next.js", href: "https://figma2code-week3-ed2.vercel.app/" },
-  { name: "Ballamas", text: "Clothing shop built for the Figma To Code challenge.", stack: "Next.js", href: "https://figma2-code-week2-ed2.vercel.app/" },
+export type Group = "Products" | "Tools" | "Practice";
+
+/** One row of the /projects page. Its picture is public/wall/<id>.webp (1200 x 800). */
+export interface CatalogueItem {
+  id: string;
+  name: string;
+  kind: string;
+  group: Group;
+  text: string;
+  stack: string;
+  /** Page on this site, for featured projects. */
+  page?: string;
+  link?: { href: string; label: string };
+}
+
+const visit = (href: string, label = "Visit the site") => ({ href, label });
+
+export const CATALOGUE: CatalogueItem[] = [
+  ...PROJECTS.map((p) => ({
+    id: p.slug,
+    name: p.name,
+    kind: p.kind,
+    group: "Products" as const,
+    text: p.summary,
+    stack: p.stack.join(", "),
+    page: `/projects/${p.slug}`,
+    link: p.link,
+  })),
+  {
+    id: "izysell",
+    name: "IzySell",
+    kind: "Marketplace, client project",
+    group: "Products",
+    text: "A marketplace for digital products, with mobile payments through Moneroo and automatic emails for each order.",
+    stack: "Laravel, Next.js, Moneroo",
+  },
+  {
+    id: "h-calendar",
+    name: "H-Calendar",
+    kind: "Web app",
+    group: "Products",
+    text: "Timetables for the students of HECM University, in one shared calendar.",
+    stack: "React, Tailwind CSS, Appwrite",
+    link: visit("https://hecm-calendar.netlify.app/"),
+  },
+  {
+    id: "code-sweep",
+    name: "Code Sweep",
+    kind: "VS Code extension",
+    group: "Tools",
+    text: "Removes comments and debug logs from your code in one click.",
+    stack: "TypeScript, VS Code API",
+    link: visit("https://marketplace.visualstudio.com/items?itemName=prince0xdev.codesweep", "Install it"),
+  },
+  {
+    id: "youtube-thumbnail",
+    name: "YouTube Thumbnail Generator",
+    kind: "Web tool",
+    group: "Tools",
+    text: "Paste a video link, style the card, then copy or download it.",
+    stack: "Next.js, Tailwind CSS, YouTube API",
+    link: visit("https://yt-thumbnail-generator.netlify.app/", "Try it"),
+  },
+  {
+    id: "tokena",
+    name: "Tokena",
+    kind: "Dashboard",
+    group: "Practice",
+    text: "A finance dashboard, coded from a design for the Figma To Code challenge.",
+    stack: "Next.js, Tailwind CSS",
+    link: visit("https://figma2code-week3-ed2.vercel.app/"),
+  },
+  {
+    id: "ballamas",
+    name: "Ballamas",
+    kind: "Online store",
+    group: "Practice",
+    text: "A clothing shop with its checkout, coded for the Figma To Code challenge.",
+    stack: "Next.js, Tailwind CSS",
+    link: visit("https://figma2-code-week2-ed2.vercel.app/"),
+  },
+  {
+    id: "nft",
+    name: "NFT website",
+    kind: "Landing page",
+    group: "Practice",
+    text: "My first week of the Figma To Code challenge: a landing page for an NFT collection.",
+    stack: "Next.js, Tailwind CSS",
+    link: visit("https://figma-to-code-challeenge-week1-by-prince-ekpinse.vercel.app/"),
+  },
+  {
+    id: "virtual-r",
+    name: "VirtualR",
+    kind: "Landing page",
+    group: "Practice",
+    text: "A landing page for a virtual reality product.",
+    stack: "Next.js, Tailwind CSS",
+    link: visit("https://virtual-r-by-prince-ekpinse.vercel.app/"),
+  },
 ];

@@ -24,6 +24,7 @@ const work: Job[] = [
   },
   {
     company: "GoDjèli",
+    logo: "/logos/godjeli.webp",
     title: "Frontend Developer, remote",
     period: "Sep 2025 – Jun 2026",
     about: "User interfaces with Next.js 16 and Tailwind CSS.",
@@ -88,7 +89,7 @@ export const DATA = {
   languages: "French, English (B1), Fon (mother tongue)",
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "/#projects", icon: FolderIcon, label: "Projects" },
+    { href: "/projects", icon: FolderIcon, label: "Projects" },
     { href: "/blog", icon: NotebookIcon, label: "Blog" },
   ],
   contact: {

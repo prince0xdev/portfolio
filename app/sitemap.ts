@@ -9,7 +9,7 @@ export default async function sitemap() {
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: post.metadata.publishedAt,
   }));
-  const routes = ["", "/blog", ...PROJECTS.map((p) => `/projects/${p.slug}`)].map((route) => ({
+  const routes = ["", "/projects", "/blog", ...PROJECTS.map((p) => `/projects/${p.slug}`)].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString().split("T")[0],
   }));

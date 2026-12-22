@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import {Outfit} from "next/font/google";
 import "./globals.css";
 import { DATA } from "@/data/resume";
-import { ThemeProvider } from 'next-themes'
 import { TooltipProvider } from "@/components/ui/tooltip"
 import Footer from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/magicui/scroll-progress";
@@ -45,17 +44,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en"  suppressHydrationWarning>
+    <html lang="en">
       <body
-        className={`${outfit.className} relative overflow-x-clip bg-gray-100 antialiased dark:bg-neutral-900`}
+        className={`${outfit.className} relative overflow-x-clip bg-gray-100 antialiased`}
       >
         <ScrollProgress className="h-1" />
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-          <TooltipProvider>
-            {children}
-            <Footer/>
-          </TooltipProvider>
-        </ThemeProvider>
+        <TooltipProvider>
+          {children}
+          <Footer />
+        </TooltipProvider>
         <Analytics />
         <script defer src="https://cloud.umami.is/script.js" data-website-id="e777f946-1d10-41ab-90ba-f3cf0c120971"></script>
       </body>

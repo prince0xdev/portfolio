@@ -41,7 +41,7 @@ export default function BlogList({ posts, isHome = false }: { posts: Post[], isH
             placeholder="Search an article by title or summary…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-           className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-600 transition-colors"
+           className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-neutral-200 bg-white text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-400 transition-colors"
           />
         </div>
       )}
@@ -50,7 +50,7 @@ export default function BlogList({ posts, isHome = false }: { posts: Post[], isH
         {filtered.length} article{filtered.length > 1 ? "s" : ""}
       </p>
 
-      <div className="divide-y divide-neutral-100 dark:divide-neutral-800">
+      <div className="divide-y divide-neutral-100">
         {filtered.length === 0 ? (
           <p className="text-center py-12 text-sm text-neutral-400">
             Aucun résultat.
@@ -60,7 +60,7 @@ export default function BlogList({ posts, isHome = false }: { posts: Post[], isH
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group grid grid-cols-[1fr_88px] border-b-2 border-neutral-200 dark:border-neutral-600 gap-5 py-5 items-start"
+              className="group grid grid-cols-[1fr_88px] border-b-2 border-neutral-200 gap-5 py-5 items-start"
             >
               <div>
                 <p className="text-[11px] uppercase tracking-widest text-neutral-400 mb-2">
@@ -70,10 +70,10 @@ export default function BlogList({ posts, isHome = false }: { posts: Post[], isH
                     day: "numeric",
                   })}
                 </p>
-                <h2 className="text-base font-medium text-neutral-900 dark:text-white leading-snug mb-1.5 group-hover:text-neutral-500 transition-colors">
+                <h2 className="text-base font-medium text-neutral-900 leading-snug mb-1.5 group-hover:text-neutral-500 transition-colors">
                   {post.metadata.title}
                 </h2>
-                <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed line-clamp-2">
+                <p className="text-sm text-neutral-500 leading-relaxed line-clamp-2">
                   {post.metadata.summary}
                 </p>
               </div>
@@ -84,7 +84,7 @@ export default function BlogList({ posts, isHome = false }: { posts: Post[], isH
                   className="w-[88px] h-[66px] rounded-lg object-cover"
                 />
               ) : (
-                <div className="w-[88px] h-[66px] rounded-lg bg-neutral-100 dark:bg-neutral-800" />
+                <div className="w-[88px] h-[66px] rounded-lg bg-neutral-100" />
               )}
             </Link>
           ))

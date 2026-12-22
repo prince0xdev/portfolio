@@ -31,7 +31,7 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="bg-black text-white dark:bg-[#2a2c35]">
+    <section id="contact" className="bg-[#a4452b] text-white">
       <div className="page-width grid gap-12 pt-20 pb-36 md:pt-28 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <h2 className="text-5xl leading-[0.95] font-semibold tracking-[-0.04em] text-balance md:text-7xl">

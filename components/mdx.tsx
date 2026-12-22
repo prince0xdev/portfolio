@@ -21,9 +21,9 @@ type TableProps = {
     
   
     return (
-        <div className="my-6 w-full overflow-auto rounded-lg shadow-sm ring-1 ring-black/5 dark:ring-white/10">
+        <div className="my-6 w-full overflow-auto rounded-lg shadow-sm ring-1 ring-black/5">
           <table className="w-full border-collapse text-sm text-left">
-            <thead className="bg-gray-100 dark:bg-neutral-800">
+            <thead className="bg-gray-100">
               <tr>
                 {headers}
               </tr>
@@ -33,11 +33,11 @@ type TableProps = {
                 <tr
                   key={rowIndex}
                   className={`transition-colors duration-200 ${
-                    rowIndex % 2 === 0 ? 'bg-white dark:bg-neutral-900' : 'bg-gray-50 dark:bg-neutral-800'
-                  } hover:bg-blue-50 dark:hover:bg-neutral-700`}
+                    rowIndex % 2 === 0 ? 'bg-white' : 'bg-gray-50'
+                  } hover:bg-blue-50`}
                 >
                   {row.map((cell, cellIndex) => (
-                    <td key={cellIndex} className="p-4 border-b border-neutral-200 dark:border-neutral-700">
+                    <td key={cellIndex} className="p-4 border-b border-neutral-200">
                       {cell}
                     </td>
                   ))}
@@ -54,19 +54,19 @@ const CustomLink = (props: any) => {
   const { href, children } = props
   if (href.startsWith('/')) {
     return (
-      <Link href={href} className="text-blue-600 hover:underline dark:text-blue-400" {...props}>
+      <Link href={href} className="text-blue-600 hover:underline" {...props}>
         {children}
       </Link>
     )
   }
   if (href.startsWith('#')) {
-    return <a {...props} className="text-blue-600 hover:underline dark:text-blue-400" />
+    return <a {...props} className="text-blue-600 hover:underline" />
   }
   return (
     <a
       target="_blank"
       rel="noopener noreferrer"
-      className="text-blue-600 hover:underline dark:text-blue-400"
+      className="text-blue-600 hover:underline"
       {...props}
     />
   )
@@ -92,7 +92,7 @@ const Code = ({ children, ...props }: { children: string }) => {
   const codeHTML = highlight(children)
   return (
     <code
-      className="bg-gray-100 dark:bg-neutral-800 px-1 py-0.5 rounded text-pink-600 dark:text-pink-200 font-mono text-sm"
+      className="bg-gray-100 px-1 py-0.5 rounded text-pink-600 font-mono text-sm"
       dangerouslySetInnerHTML={{ __html: codeHTML }}
       {...props}
     />
@@ -103,7 +103,7 @@ const Code = ({ children, ...props }: { children: string }) => {
 
 // ✅ Citation
 const Blockquote = ({ children }: { children: React.ReactNode }) => (
-  <blockquote className="border-l-4 border-blue-500 pl-4 italic text-neutral-700 dark:text-neutral-300 my-4">
+  <blockquote className="border-l-4 border-blue-500 pl-4 italic text-neutral-700 my-4">
     {children}
   </blockquote>
 )
@@ -154,13 +154,13 @@ const components = {
   ul: (props: any) => <ul className="list-disc ml-10 my-4 space-y-2" {...props} />,
   ol: (props: any) => <ol className="list-decimal ml-10 my-4 space-y-2" {...props} />,
   li: (props: any) => <li className="leading-relaxed" {...props} />,
-  p: (props: any) => <p className="my-4 leading-7 text-neutral-800 dark:text-neutral-200" {...props} />,
+  p: (props: any) => <p className="my-4 leading-7 text-neutral-800" {...props} />,
 }
 
 // ✅ Composant final
 export const CustomMDX = (props: any) => {
   return (
-    <div className="prose dark:prose-invert max-w-none prose-img:mx-auto">
+    <div className="prose max-w-none prose-img:mx-auto">
       <MDXRemote
         {...props}
         components={{ ...components, ...(props.components || {}) }}

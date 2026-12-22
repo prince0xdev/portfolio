@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
@@ -61,6 +60,8 @@
 }
 
 :root {
+  /* One light theme, even in browsers that darken pages. */
+  color-scheme: only light;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -93,49 +94,6 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-}
-
-/* Mode doux : un gris ardoise, jamais du noir. */
-.dark {
-  /* Les gris Tailwind utilisés avec dark: suivent la même teinte. */
-  --color-neutral-900: var(--background);
-  --color-neutral-800: oklch(0.42 0.017 268);
-  --color-neutral-700: oklch(0.48 0.017 268);
-  --color-neutral-600: oklch(0.55 0.017 268);
-  --color-neutral-500: oklch(0.76 0.01 268);
-  --color-neutral-400: oklch(0.82 0.01 268);
-  --color-blue-400: oklch(0.84 0.09 250);
-  --background: oklch(0.36 0.016 268);
-  --foreground: oklch(0.965 0.004 90);
-  --card: oklch(0.41 0.017 268);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.41 0.017 268);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.44 0.017 268);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.44 0.017 268);
-  --muted-foreground: oklch(0.82 0.01 268);
-  --accent: oklch(0.44 0.017 268);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 16%);
-  --input: oklch(1 0 0 / 22%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
 }
 
 @layer base {
@@ -266,6 +224,77 @@
   }
 }
 
+/* Mur de tuiles de la page /projects : même terre et même ambre que le hero */
+.wall-stage {
+  perspective: 1600px;
+}
+.wall {
+  position: relative;
+  transform-style: preserve-3d;
+  border: clamp(16px, 2.6vw, 34px) solid #a4452b;
+  border-image: url("/wall/frame.svg") 40 round;
+  background: #5c1f12;
+  background-clip: padding-box;
+  box-shadow: 0 34px 60px rgb(60 20 8 / 0.32);
+  transform: rotateX(calc(5deg - var(--rx, 0) * 5deg)) rotateY(calc(-9deg + var(--ry, 0) * 9deg));
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.wall-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  aspect-ratio: 3 / 2;
+  transform-style: preserve-3d;
+}
+.wall-tile {
+  --t: 7px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--turn, 0) * 180deg));
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.2, 1);
+  transition-delay: calc((var(--x) + var(--y)) * 45ms);
+}
+.wall-face,
+.wall-side {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.wall-face {
+  background-color: #a4452b;
+  background-size: 600% 400%;
+  background-position: calc(var(--x) * 20%) calc(var(--y) * 100% / 3);
+  box-shadow: inset 0 0 0 0.5px rgb(40 12 6 / 0.35);
+}
+.wall-front {
+  background-image: var(--front);
+  transform: translateZ(var(--t));
+}
+.wall-back {
+  background-image: var(--back);
+  transform: rotateY(180deg) translateZ(var(--t));
+}
+.wall-side {
+  width: calc(var(--t) * 2);
+  background: #8a3520;
+}
+.wall-left {
+  left: calc(var(--t) * -1);
+  transform: rotateY(-90deg);
+}
+.wall-right {
+  left: auto;
+  right: calc(var(--t) * -1);
+  transform: rotateY(90deg);
+}
+@media (max-width: 1023px) {
+  .wall {
+    transform: rotateX(4deg);
+  }
+  .wall-tile {
+    --t: 4px;
+  }
+}
+
 /* Logos d'entreprises en relief */
 .logo-tile {
   perspective: 500px;
@@ -303,6 +332,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .scene,
+  .wall,
+  .wall-tile,
   .logo-body {
     transition: none;
   }
