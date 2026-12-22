@@ -3,6 +3,7 @@ import {Outfit} from "next/font/google";
 import "../globals.css";
 import { SITE_URL } from "@/data/links";
 import { getMessages } from "@/data/messages";
+import { getProjects } from "@/data/projects";
 import { getProfile } from "@/data/resume";
 import { asLang, href, LANGS } from "@/lib/i18n";
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -47,6 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function RootLayout({ children, params }: Props) {
   const lang = asLang((await params).lang);
+  const text = getMessages(lang);
   return (
     <html lang={lang}>
       <body className={`${outfit.className} relative overflow-x-clip bg-gray-100 antialiased`}>
@@ -54,7 +56,18 @@ export default async function RootLayout({ children, params }: Props) {
         <ScrollProgress className="h-1" />
         <TooltipProvider>
           {children}
-          <Footer lang={lang} labels={getMessages(lang).nav} />
+          <Footer
+            lang={lang}
+            labels={text.nav}
+            sections={[
+              { id: "projects", name: text.projects.title },
+              { id: "experience", name: text.experience.title },
+              { id: "about", name: text.about.title },
+              { id: "blog", name: text.blog.title },
+              { id: "contact", name: text.nav.contact },
+            ]}
+            projects={getProjects(lang).map(({ slug, name }) => ({ slug, name }))}
+          />
         </TooltipProvider>
         <Analytics />
         <script defer src="https://cloud.umami.is/script.js" data-website-id="e777f946-1d10-41ab-90ba-f3cf0c120971"></script>

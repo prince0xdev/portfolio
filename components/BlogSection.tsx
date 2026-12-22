@@ -8,7 +8,7 @@ export default function BlogSection({ lang }: { lang: Lang }) {
   const text = getMessages(lang).blog;
   const posts = getBlogPosts().slice(0, 3);
   return (
-    <section className="py-24 md:py-36">
+    <section id="blog" className="py-24 md:py-36">
       <ScrollWord>{text.title}</ScrollWord>
       <div className="page-width mt-4 grid gap-8 md:mt-8 lg:grid-cols-12">
       <div className="lg:col-span-3">

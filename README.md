@@ -18,6 +18,7 @@ Live at [prince0xdev.vercel.app](https://prince0xdev.vercel.app).
 - **Project pages.** Each featured project has its own page, with screenshots, what was built and the stack.
 - **Experience, profile and contact form.**
 - **A blog** written in MDX, in French.
+- **A full-screen menu** in the bottom bar, to jump to any section or page.
 - **English and French.** English has no prefix, French lives under `/fr`. Someone arriving on the home page is sent to the language of their browser.
 
 ## 3D on a small data plan

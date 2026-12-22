@@ -7,6 +7,12 @@ const MESSAGES = {
     projects: t("Projects", "Projets"),
     blog: t("Blog", "Blog"),
     resume: t("My resume (in French)", "Mon CV"),
+    allProjects: t("All projects", "Tous les projets"),
+    contact: t("Contact", "Contact"),
+    open: t("Open the menu", "Ouvrir le menu"),
+    close: t("Close the menu", "Fermer le menu"),
+    sections: t("On the home page", "Sur l'accueil"),
+    pages: t("Pages", "Pages"),
   },
   hero: {
     projects: t("See my projects", "Voir mes projets"),

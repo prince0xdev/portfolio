@@ -272,6 +272,79 @@
   }
 }
 
+/* Menu plein écran : il grandit depuis son bouton, puis les mots montent */
+.menu {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #ffcb70;
+  visibility: hidden;
+  clip-path: circle(0 at var(--menu-x, 50%) var(--menu-y, 100%));
+  transition: clip-path 0.5s cubic-bezier(0.6, 0, 0.3, 1), visibility 0s 0.5s;
+}
+.menu[data-open="true"] {
+  visibility: visible;
+  clip-path: circle(150vmax at var(--menu-x, 50%) var(--menu-y, 100%));
+  transition: clip-path 0.7s cubic-bezier(0.5, 0, 0.3, 1), visibility 0s;
+}
+.menu-motif {
+  position: absolute;
+  inset: 0;
+  background: url("/motif.svg") 100% 0 / clamp(320px, 40vw, 560px);
+  mask-image: linear-gradient(215deg, #000 5%, transparent 48%);
+}
+.menu-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.menu[data-open="true"] .menu-item {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(0.18s + var(--n, 0) * 45ms);
+}
+.menu-word {
+  display: inline-block;
+  font-size: clamp(2.4rem, min(9vw, 11svh), 6.5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+.menu-word:hover,
+.menu-word:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.12em;
+}
+
+/* Le bouton du menu : deux traits, qui se croisent quand il est ouvert */
+.burger {
+  position: relative;
+}
+.burger span {
+  position: absolute;
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--foreground);
+  transform: translateY(var(--dy));
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.burger span:first-child {
+  --dy: -3.5px;
+}
+.burger span:last-child {
+  --dy: 3.5px;
+}
+.burger[aria-expanded="true"] span:first-child {
+  transform: rotate(45deg);
+}
+.burger[aria-expanded="true"] span:last-child {
+  transform: rotate(-45deg);
+}
+
 /* Contact : le motif du relief, en ambre, glisse avec le scroll */
 .motif {
   position: absolute;
@@ -348,6 +421,11 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .scene,
+  .menu,
+  .menu .menu-item,
+  .menu[data-open="true"],
+  .menu[data-open="true"] .menu-item,
+  .burger span,
   .logo-body {
     transition: none;
   }

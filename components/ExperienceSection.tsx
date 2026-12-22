@@ -7,7 +7,7 @@ import { LogoTile } from "./three-d/Slab";
 export default function ExperienceSection({ lang }: { lang: Lang }) {
   const { work } = getProfile(lang);
   return (
-    <section className="pt-24 md:pt-36">
+    <section id="experience" className="pt-24 md:pt-36">
       <ScrollWord>{getMessages(lang).experience.title}</ScrollWord>
       <div className="page-width mt-4 grid md:mt-8 lg:grid-cols-12">
       <ol className="lg:col-span-9 lg:col-start-4">
