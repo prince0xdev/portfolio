@@ -280,11 +280,11 @@ const CATALOGUE = [
     code: code("youtube-thumbnail-generator"),
   },
   {
-    id: "tokena-map",
+    id: "tokena-card",
     name: "Tokena",
     kind: t("Dashboard", "Tableau de bord"),
     group: "Practice",
-    text: t("A map of the crypto market with live prices, in dollars, euros, CFA francs or naira, and a private portfolio.", "Une carte du marché crypto avec les prix en direct, en dollars, euros, francs CFA ou nairas, et un portefeuille privé."),
+    text: t("A finance dashboard with live crypto prices, payments, invoices and reports, and a 3D bank card you can spin by hand.", "Un tableau de bord financier avec les prix des cryptos en direct, des paiements, des factures et des rapports, et une carte bancaire en 3D à faire tourner à la main."),
     stack: "Next.js, TypeScript, HeroUI",
     link: visit("https://figma2code-week3-ed2.vercel.app/"),
     code: code("tokena-dashboard"),
