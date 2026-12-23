@@ -286,7 +286,7 @@ const CATALOGUE = [
     group: "Practice",
     text: t("A finance dashboard with live crypto prices, payments, invoices and reports, and a 3D bank card you can spin by hand.", "Un tableau de bord financier avec les prix des cryptos en direct, des paiements, des factures et des rapports, et une carte bancaire en 3D à faire tourner à la main."),
     stack: "Next.js, TypeScript, HeroUI",
-    link: visit("https://figma2code-week3-ed2.vercel.app/"),
+    link: visit("https://tokena-alpha.vercel.app/"),
     code: code("tokena-dashboard"),
   },
   {
