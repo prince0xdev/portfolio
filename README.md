@@ -2,7 +2,7 @@
 
 The personal site of Prince Ekpinse, junior software developer in Abomey-Calavi, Benin.
 
-Live at [prince0xdev.vercel.app](https://prince0xdev.vercel.app).
+Live at [ekpinse.me](https://www.ekpinse.me).
 
 ![Home page: the name Prince Ekpinse next to a clay relief with the initials PE](docs/home.webp)
 

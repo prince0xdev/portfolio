@@ -152,7 +152,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ lang: stri
             <span style={{ fontSize: size, fontWeight: 600, lineHeight: 1.04, letterSpacing: "-0.04em" }}>{card.title}</span>
             {card.text && <span style={{ marginTop: 22, fontSize: 27, lineHeight: 1.35, opacity: 0.85 }}>{card.text}</span>}
           </div>
-          <span style={{ fontSize: 21, opacity: 0.75 }}>prince0xdev.vercel.app</span>
+          <span style={{ fontSize: 21, opacity: 0.75 }}>ekpinse.me</span>
         </div>
       </div>
     ),

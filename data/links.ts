@@ -1,6 +1,6 @@
 import { Icons } from "@/components/icons";
 
-export const SITE_URL = "https://prince0xdev.vercel.app";
+export const SITE_URL = "https://www.ekpinse.me";
 export const EMAIL = "princeekpinse97@gmail.com";
 /** Sent on to the Google Doc by next.config.ts. */
 export const RESUME = "/resume";

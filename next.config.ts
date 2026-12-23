@@ -8,14 +8,23 @@ const MOVED_ARTICLES = [
   ...["/blog", "/fr/blog"].map((blog) => ({ source: `${blog}/${OLD_NAME}`, destination: `/fr/blog/${FRENCH[3]}`, permanent: true })),
 ];
 
+// The first address of the site. Google still reads its own file there, to follow the move.
+const OLD_ADDRESS = {
+  source: "/:path((?!google[0-9a-f]+\\.html).*)",
+  has: [{ type: "host" as const, value: "prince0xdev.vercel.app" }],
+  destination: "https://www.ekpinse.me/:path",
+  permanent: true,
+};
+
 const nextConfig = {
   // The resume lives in a Google Doc, so it can be updated without a deploy.
   async redirects() {
-    return ["/resume", "/cv", "/fr/resume", "/fr/cv", "/resume-prince-ekpinse.pdf"].map((source) => ({
+    const resume = ["/resume", "/cv", "/fr/resume", "/fr/cv", "/resume-prince-ekpinse.pdf"].map((source) => ({
       source,
       destination: "https://docs.google.com/document/d/1jBCDqjX-NQ72pB-3cKbdo3tJUOjtl6xt3aSIewswy4M/edit?usp=sharing",
       permanent: false,
-    })).concat(MOVED_ARTICLES);
+    }));
+    return [OLD_ADDRESS, ...resume, ...MOVED_ARTICLES];
   },
 
   // Pictures are renamed when they change, so browsers may keep them.
