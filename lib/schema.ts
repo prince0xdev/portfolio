@@ -73,7 +73,7 @@ export const projectSchema = (lang: Lang, project: Project, list: string) =>
       keywords: project.stack,
       image: SITE_URL + sharePicture(lang, `project-${project.slug}`),
       author,
-      ...(project.link && { sameAs: project.link.href }),
+      sameAs: [project.link, project.code].flatMap((link) => link?.href ?? []),
     },
     breadcrumb(lang, [["Prince Ekpinse", "/"], [list, "/projects"], [project.name, `/projects/${project.slug}`]]),
   );

@@ -10,6 +10,14 @@ Live at [prince0xdev.vercel.app](https://prince0xdev.vercel.app).
 | --- | --- |
 | ![Projects page with the pile of prints](docs/projects.webp) | ![BXLLER project page](docs/project-page.webp) |
 
+## Versions
+
+| Branch | What it holds |
+| --- | --- |
+| [`main`](https://github.com/prince0xdev/portfolio/tree/main) | The site online today, currently version 2 |
+| [`feat-v2`](https://github.com/prince0xdev/portfolio/tree/feat-v2) | Version 2, December 2026: 3D hero, project pages, English and French. New work goes here first |
+| [`feat-v1`](https://github.com/prince0xdev/portfolio/tree/feat-v1) | Version 1, 2025 to April 2026: the first portfolio, kept as it was |
+
 ## What is on the site
 
 - **A 3D hero.** The initials PE as a clay relief, inspired by the bas-reliefs of Abomey. The light follows the pointer, and the 36 tiles flip to `</>` on scroll or on click.
@@ -19,6 +27,7 @@ Live at [prince0xdev.vercel.app](https://prince0xdev.vercel.app).
 - **Experience, profile and contact form.**
 - **A blog** written in MDX, in English and French, with covers drawn from the shapes of the site.
 - **A full-screen menu** in the bottom bar, to jump to any section or page.
+- **Readable by search engines and AI assistants.** A preview picture per page, structured data, `robots.txt`, `sitemap.xml`, `llms.txt` and `llms-full.txt`, all built from the same data as the pages.
 - **English and French.** English has no prefix, French lives under `/fr`. Someone arriving on the home page is sent to the language of their browser.
 
 ## 3D on a small data plan
@@ -62,10 +71,11 @@ The contact form needs a Mailzeet key in `.env.local`. The rest of the site work
 MAILZEET_API_KEY=your_key
 ```
 
-Before pushing, check the types and the production build:
+Before pushing, check the types, the code style and the production build:
 
 ```bash
 npx tsc --noEmit
+npm run lint
 npm run build
 ```
 
@@ -86,6 +96,8 @@ After adding or changing a picture in `public/wall/` or `public/devices/`, run `
 
 The home page lays out six featured projects. To feature a different number, also update `components/ProjectsSection.tsx`.
 
+A project with a public repository gets a link to its code: add `code: code("repository-name")` to it in `data/projects.ts`.
+
 Every text is written in both languages side by side, as `t("English", "Français")`. TypeScript refuses a text with only one of them.
 
 An article starts with this header:
@@ -99,16 +111,20 @@ id: "name-of-the-article"
 ---
 ```
 
-The `id` is the same in both languages. It links the two versions and picks the cover in `components/ArticleCover.tsx`; the picture shown when sharing is `public/covers/<id>.png`.
+The `id` is the same in both languages. It links the two versions and picks the cover in `components/ArticleCover.tsx`; `public/covers/<id>.png` (1200 x 630) is the same cover as a picture, used in the preview shown when the article is shared. An optional `description` of about 150 characters replaces the summary in search results.
 
 ## Code layout
 
 ```
 app/                  Pages, blog and contact API
+app/share/            Preview pictures, drawn at build time
+assets/               Font used in the preview pictures
 components/hero/      3D relief: height map, shaders, scene and fallback
 components/three-d/   CSS 3D screens, logos and pile of prints
 components/           Page sections
 data/                 Site content, in English and French
+lib/                  Languages, page descriptions, structured data and llms.txt
+scripts/              Picture sizes
 proxy.ts              Language routing
 ```
 

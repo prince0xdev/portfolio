@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Icons } from "@/components/icons";
 import { PrintDeck } from "@/components/three-d/PrintDeck";
 import { fill, type Messages } from "@/data/messages";
 import type { CatalogueItem, Group } from "@/data/projects";
@@ -68,7 +69,7 @@ export function Catalogue({ catalogue, text, lang }: { catalogue: CatalogueItem[
               <h2 className="mt-2 text-3xl leading-none font-semibold tracking-[-0.04em] text-balance md:text-6xl">{item.name}</h2>
               <p className="mt-5 max-w-[30rem] text-lg leading-relaxed text-pretty">{item.text}</p>
               <p className="mt-3 max-w-[30rem] text-muted-foreground">{item.stack}</p>
-              {(item.page || item.link) && (
+              {(item.page || item.link || item.code) && (
                 <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                   {item.page && (
                     <Link href={href(lang, item.page)} className="group inline-flex items-center gap-2 rounded-xl bg-foreground px-5 py-3 font-medium text-background transition-colors hover:bg-amber-500 hover:text-neutral-950">
@@ -76,11 +77,14 @@ export function Catalogue({ catalogue, text, lang }: { catalogue: CatalogueItem[
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                   )}
-                  {item.link && (
-                    <a href={item.link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 py-2 font-medium underline decoration-amber-500 decoration-2 underline-offset-4">
-                      {item.link.label}
-                      <ArrowUpRight className="size-4" />
-                    </a>
+                  {[item.link, item.code].map(
+                    (link) =>
+                      link && (
+                        <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 py-2 font-medium underline decoration-amber-500 decoration-2 underline-offset-4">
+                          {link.label}
+                          {link === item.code ? <Icons.github className="size-4" /> : <ArrowUpRight className="size-4" />}
+                        </a>
+                      ),
                   )}
                 </div>
               )}

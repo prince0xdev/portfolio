@@ -8,6 +8,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { asLang, href } from "@/lib/i18n";
 import { projectSchema } from "@/lib/schema";
 import { pageMetadata, samePath } from "@/lib/seo";
+import { cn } from "@/lib/utils";
+import { Icons } from "@/components/icons";
 import { Picture } from "@/components/Picture";
 import { ScrollWord } from "@/components/ScrollWord";
 import { ProjectScene } from "@/components/three-d/Slab";
@@ -59,17 +61,33 @@ export default async function ProjectPage({ params }: Props) {
               </Link>
               <h1 className="mt-8 text-[2.75rem] leading-[0.95] font-semibold tracking-[-0.045em] md:text-8xl">{project.name}</h1>
               <p className="mt-6 max-w-[30rem] text-lg leading-relaxed text-pretty opacity-85">{project.intro}</p>
-              {project.link && (
-                <a
-                  href={project.link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ backgroundColor: project.theme.text, color: project.theme.background }}
-                  className="mt-8 inline-flex items-center gap-2 rounded-xl px-6 py-3.5 font-medium transition-opacity hover:opacity-85"
-                >
-                  {project.link.label}
-                  <ArrowUpRight className="size-4" />
-                </a>
+              {(project.link || project.code) && (
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {project.link && (
+                    <a
+                      href={project.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ backgroundColor: project.theme.text, color: project.theme.background }}
+                      className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 font-medium transition-opacity hover:opacity-85"
+                    >
+                      {project.link.label}
+                      <ArrowUpRight className="size-4" />
+                    </a>
+                  )}
+                  {project.code && (
+                    <a
+                      href={project.code.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={project.link ? undefined : { backgroundColor: project.theme.text, color: project.theme.background }}
+                      className={cn("inline-flex items-center gap-2 rounded-xl px-6 py-3.5 font-medium transition-opacity hover:opacity-85", project.link && "inset-ring inset-ring-current/40")}
+                    >
+                      {project.code.label}
+                      <Icons.github className="size-4" />
+                    </a>
+                  )}
+                </div>
               )}
             </div>
             <div className="stage stage-tall lg:col-span-7">

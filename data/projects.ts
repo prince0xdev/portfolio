@@ -18,6 +18,8 @@ export interface Project {
   built: string[];
   stack: string[];
   link?: { href: string; label: string };
+  /** Its repository, when it is public. */
+  code?: { href: string; label: string };
   /** Panel colours, taken from the product itself. */
   theme: { background: string; text: string; dark: boolean };
   /** The first one stands in the 3D scene, unless `phones` puts three phones there. */
@@ -29,6 +31,9 @@ export interface Project {
 }
 
 /** Pictures in public/devices: the device and its screen are one single image, so a frame never shows up empty. */
+/** Link to a public repository of mine. A project without one keeps its code private. */
+const code = (repo: string, label: Text = t("See the code", "Voir le code")) => ({ href: `https://github.com/prince0xdev/${repo}`, label });
+
 const shot = (file: string, alt: Text, caption: Text) => ({ src: `/devices/${file}.webp`, alt, caption });
 
 const PROJECTS = [
@@ -165,6 +170,7 @@ const PROJECTS = [
       href: "https://play.google.com/store/apps/details?id=com.footanimation.app",
       label: t("See it on Google Play", "Voir sur Google Play"),
     },
+    code: code("events-wp-api", t("Code of the WordPress plugin", "Code du plugin WordPress")),
     theme: { background: "#1c2a5e", text: "#ffffff", dark: true },
     phones: true,
     picture: "animation-foot-app",
@@ -189,7 +195,7 @@ const PROJECTS = [
       t("The whole site in English and French, with a full-screen menu to go anywhere in two taps.", "Tout le site en français et en anglais, avec un menu plein écran pour aller partout en deux gestes."),
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "OGL", "GLSL", "Lenis"],
-    link: { href: "https://github.com/prince0xdev/portfolio", label: t("See the code on GitHub", "Voir le code sur GitHub") },
+    code: code("portfolio"),
     theme: { background: "#ffb02e", text: "#0a0a0a", dark: false },
     desktop: [
       shot("portfolio-menu", t("Full-screen amber menu with the sections and pages", "Menu ambre en plein écran avec les sections et les pages"), t("The menu grows out of its button and leads everywhere.", "Le menu grandit depuis son bouton et mène partout.")),
@@ -217,6 +223,8 @@ export interface CatalogueItem {
   /** Page on this site, for featured projects. */
   page?: string;
   link?: { href: string; label: string };
+  /** Its repository, when it is public. */
+  code?: { href: string; label: string };
 }
 
 const visit = (href: string, label: Text = t("Visit the site", "Visiter le site")) => ({ href, label });
@@ -230,7 +238,8 @@ const CATALOGUE = [
     text: p.summary,
     stack: p.stack.join(", "),
     page: `/projects/${p.slug}`,
-    link: p.link,
+    link: "link" in p ? p.link : undefined,
+    code: "code" in p ? p.code : undefined,
   })),
   {
     id: "izysell",
@@ -248,6 +257,7 @@ const CATALOGUE = [
     text: t("Timetables for the students of HECM University, in one shared calendar.", "Les emplois du temps des étudiants de l'université HECM, dans un seul calendrier partagé."),
     stack: "React, Tailwind CSS, Appwrite",
     link: visit("https://hecm-calendar.netlify.app/"),
+    code: code("hecm-calendar"),
   },
   {
     id: "code-sweep",
@@ -257,6 +267,7 @@ const CATALOGUE = [
     text: t("Removes comments and debug logs from your code in one click.", "Supprime en un clic les commentaires et les logs de débogage de votre code."),
     stack: "TypeScript, VS Code API",
     link: visit("https://marketplace.visualstudio.com/items?itemName=prince0xdev.codesweep", t("Install it", "L'installer")),
+    code: code("code-sweep"),
   },
   {
     id: "youtube-card",
@@ -264,8 +275,9 @@ const CATALOGUE = [
     kind: t("Web tool", "Outil web"),
     group: "Tools",
     text: t("Paste a video link, style the card, then copy or download it.", "Collez le lien d'une vidéo, personnalisez la carte, puis copiez-la ou téléchargez-la."),
-    stack: "Next.js, Tailwind CSS, YouTube API",
+    stack: "React, Vite, Tailwind CSS, YouTube API",
     link: visit("https://yt-thumbnail-generator.netlify.app/", t("Try it", "L'essayer")),
+    code: code("youtube-thumbnail-generator"),
   },
   {
     id: "tokena",
@@ -275,6 +287,7 @@ const CATALOGUE = [
     text: t("A finance dashboard, coded from a design for the Figma To Code challenge.", "Un tableau de bord financier, codé à partir d'une maquette pour le défi Figma To Code."),
     stack: "Next.js, Tailwind CSS",
     link: visit("https://figma2code-week3-ed2.vercel.app/"),
+    code: code("tokena-dashboard"),
   },
   {
     id: "ballamas",
@@ -284,6 +297,7 @@ const CATALOGUE = [
     text: t("A clothing shop with its checkout, coded for the Figma To Code challenge.", "Une boutique de vêtements avec sa page de paiement, codée pour le défi Figma To Code."),
     stack: "Next.js, Tailwind CSS",
     link: visit("https://figma2-code-week2-ed2.vercel.app/"),
+    code: code("ballamas"),
   },
   {
     id: "nft",
@@ -293,6 +307,7 @@ const CATALOGUE = [
     text: t("My first week of the Figma To Code challenge: a landing page for an NFT collection.", "Ma première semaine du défi Figma To Code : une page d'accueil pour une collection NFT."),
     stack: "Next.js, Tailwind CSS",
     link: visit("https://figma-to-code-challeenge-week1-by-prince-ekpinse.vercel.app/"),
+    code: code("nft-website"),
   },
   {
     id: "virtual-r",
@@ -302,6 +317,7 @@ const CATALOGUE = [
     text: t("A landing page for a virtual reality product.", "Une page d'accueil pour un produit de réalité virtuelle."),
     stack: "Next.js, Tailwind CSS",
     link: visit("https://virtual-r-by-prince-ekpinse.vercel.app/"),
+    code: code("VirtualR"),
   },
 ];
 

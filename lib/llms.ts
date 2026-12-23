@@ -8,6 +8,7 @@ import { href } from "@/lib/i18n";
 
 const url = (path: string) => SITE_URL + path;
 const link = (name: string, to: string, note: string) => `- [${name}](${to}): ${note}`;
+const source = ({ code }: { code?: { href: string; label: string } }) => (code ? ` ${code.label}: ${code.href}` : "");
 
 function head() {
   const { name, title, location, about, stack, languages, work } = getProfile("en");
@@ -40,11 +41,11 @@ ${link("Full text of the site", url("/llms-full.txt"), "projects, experience and
 
 ## Featured projects
 
-${featured.map((p) => link(p.name, url(`/projects/${p.slug}`), `${p.kind}. ${p.summary} Built with ${p.stack.join(", ")}.`)).join("\n")}
+${featured.map((p) => link(p.name, url(`/projects/${p.slug}`), `${p.kind}. ${p.summary} Built with ${p.stack.join(", ")}.${source(p)}`)).join("\n")}
 
 ## Other projects
 
-${others.map((p) => (p.link ? link(p.name, p.link.href, `${p.text} Built with ${p.stack}.`) : `- ${p.name}: ${p.text} Built with ${p.stack}.`)).join("\n")}
+${others.map((p) => (p.link ? link(p.name, p.link.href, `${p.text} Built with ${p.stack}.${source(p)}`) : `- ${p.name}: ${p.text} Built with ${p.stack}.${source(p)}`)).join("\n")}
 
 ## Articles
 
@@ -84,7 +85,7 @@ ${certifications.map((c) => `- Certification: ${c.name}`).join("\n")}
 ${getProjects("en")
   .map(
     (p) =>
-      `### ${p.name}\n\n${p.kind}. ${p.summary}\n\nPage: ${url(`/projects/${p.slug}`)}${p.link ? `\nLink: ${p.link.href}` : ""}\n\n${[p.intro, ...(p.story ?? [])].join("\n\n")}\n\n${p.built.map((b) => `- ${b}`).join("\n")}\n\nBuilt with: ${p.stack.join(", ")}`,
+      `### ${p.name}\n\n${p.kind}. ${p.summary}\n\nPage: ${url(`/projects/${p.slug}`)}${p.link ? `\nLink: ${p.link.href}` : ""}${p.code ? `\n${p.code.label}: ${p.code.href}` : ""}\n\n${[p.intro, ...(p.story ?? [])].join("\n\n")}\n\n${p.built.map((b) => `- ${b}`).join("\n")}\n\nBuilt with: ${p.stack.join(", ")}`,
   )
   .join("\n\n")}
 
