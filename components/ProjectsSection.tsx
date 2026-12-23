@@ -10,7 +10,7 @@ import { ProjectScene } from "./three-d/Slab";
 import { Tilt } from "./three-d/Tilt";
 
 /** Pictures fanned out behind the link to every project. */
-const FAN = ["h-calendar", "youtube-card", "virtual-r", "tokena"];
+const FAN = ["h-calendar", "youtube-card", "virtual-r", "tokena-map"];
 
 function Panel({ project, lang, wide, flip }: { project: Project; lang: Lang; wide?: boolean; flip?: boolean }) {
   const { theme } = project;
