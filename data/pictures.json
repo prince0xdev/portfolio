@@ -330,6 +330,73 @@
    560
   ]
  },
+ "/devices/tokena-card.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/tokena-dashboard.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/tokena-m-card.webp": {
+  "width": 760,
+  "height": 1552,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/tokena-m-dashboard.webp": {
+  "width": 760,
+  "height": 1552,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/tokena-m-plan.webp": {
+  "width": 760,
+  "height": 1552,
+  "widths": [
+   256,
+   384,
+   560
+  ]
+ },
+ "/devices/tokena-plan.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
+ "/devices/tokena-sign-in.webp": {
+  "width": 1500,
+  "height": 961,
+  "widths": [
+   384,
+   560,
+   800,
+   1120
+  ]
+ },
  "/wall/animation-foot-app.webp": {
   "width": 1200,
   "height": 800,

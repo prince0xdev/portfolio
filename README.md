@@ -94,7 +94,7 @@ npm run build
 
 After adding or changing a picture in `public/wall/` or `public/devices/`, run `npm run images`: it prepares every size ahead of time, so no visitor waits for a resize. Give a changed picture a new name, because browsers keep the old one.
 
-The home page lays out six featured projects. To feature a different number, also update `components/ProjectsSection.tsx`.
+The home page lays out seven featured projects. To feature a different number, also update `components/ProjectsSection.tsx`.
 
 A project with a public repository gets a link to its code: add `code: code("repository-name")` to it in `data/projects.ts`.
 

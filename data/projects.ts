@@ -36,6 +36,8 @@ const code = (repo: string, label: Text = t("See the code", "Voir le code")) => 
 
 const shot = (file: string, alt: Text, caption: Text) => ({ src: `/devices/${file}.webp`, alt, caption });
 
+const visit = (href: string, label: Text = t("Visit the site", "Visiter le site")) => ({ href, label });
+
 const PROJECTS = [
   {
     slug: "bxller",
@@ -153,6 +155,41 @@ const PROJECTS = [
     ],
   },
   {
+    slug: "tokena",
+    name: "Tokena",
+    kind: t("Finance dashboard, personal project", "Tableau de bord financier, projet personnel"),
+    summary: t("Live crypto prices, payments, invoices and a 3D bank card you can spin by hand.", "Les prix des cryptos en direct, des paiements, des factures et une carte bancaire en 3D à faire tourner à la main."),
+    intro:
+      t("Tokena shows your money in one place: the balance, the crypto market, the cards, the invoices. You can visit it with an example account, or create your own and find it again on any device.", "Tokena montre votre argent au même endroit : le solde, le marché des cryptos, les cartes, les factures. On peut le visiter avec un compte d'exemple, ou créer le sien et le retrouver sur n'importe quel appareil."),
+    story: [
+      t("It started as a single screen, made from a Figma design for a weekly coding challenge.", "Tout a commencé par un seul écran, fait à partir d'une maquette Figma pour un défi de code hebdomadaire."),
+      t("I did not want to stop at a pretty picture. So I made every button work, one page after another, until it had real accounts, a database and payments. The payments run in test mode: no real money moves.", "Je ne voulais pas m'arrêter à une jolie image. J'ai donc fait marcher chaque bouton, page après page, jusqu'à avoir de vrais comptes, une base de données et des paiements. Les paiements sont en mode test : aucun argent réel ne circule."),
+    ],
+    built: [
+      t("Live prices of 100 cryptos, with search, categories, favorites and a detailed page for each one.", "Les prix de 100 cryptos en direct, avec la recherche, les catégories, les favoris et une page détaillée pour chacune."),
+      t("A 3D bank card that turns under your finger, with four designs, a spending limit and a freeze button.", "Une carte bancaire en 3D qui tourne sous le doigt, avec quatre designs, un plafond de dépenses et un bouton pour la bloquer."),
+      t("Deposits and subscriptions paid by Mobile Money with FedaPay, each one checked on the server before it counts.", "Des dépôts et des abonnements payés par Mobile Money avec FedaPay, chacun vérifié par le serveur avant d'être compté."),
+      t("Sign-in with Google, an email code or a crypto wallet, without any password.", "La connexion avec Google, un code par email ou un wallet crypto, sans aucun mot de passe."),
+      t("Reports, invoices, notifications and news, in English and French, in four currencies, with a light and a dark theme.", "Des rapports, des factures, des notifications et des actualités, en français et en anglais, dans quatre devises, avec un thème clair et un thème sombre."),
+    ],
+    stack: ["Next.js", "TypeScript", "HeroUI", "Tailwind CSS", "PostgreSQL", "Reown", "FedaPay"],
+    link: visit("https://tokena-alpha.vercel.app/"),
+    code: code("tokena-dashboard"),
+    theme: { background: "#cfe2ff", text: "#0a1f4d", dark: false },
+    picture: "tokena-card",
+    desktop: [
+      shot("tokena-dashboard", t("Tokena dashboard with the balance, trending cryptos and the market", "Tableau de bord de Tokena avec le solde, les cryptos en tendance et le marché"), t("The dashboard.", "Le tableau de bord.")),
+      shot("tokena-card", t("Tokena card page with a blue bank card in 3D", "Page de la carte Tokena avec une carte bancaire bleue en 3D"), t("The card: drag it to see its back, change its design or its limit.", "La carte : on la fait tourner pour voir le dos, on change son design ou son plafond.")),
+      shot("tokena-plan", t("Tokena window to pay a plan with the balance or with mobile money", "Fenêtre de Tokena pour payer une formule avec le solde ou par mobile money"), t("Paying a subscription: with the balance, or with Mobile Money.", "Le paiement d'un abonnement : avec le solde, ou par Mobile Money.")),
+      shot("tokena-sign-in", t("Tokena sign-in page with Google, wallet and email", "Page de connexion de Tokena avec Google, un wallet et l'email"), t("Signing in, without a password.", "La connexion, sans mot de passe.")),
+    ],
+    mobile: [
+      shot("tokena-m-dashboard", t("Tokena dashboard on a phone", "Tableau de bord de Tokena sur téléphone"), t("Dashboard", "Tableau de bord")),
+      shot("tokena-m-card", t("Tokena bank card on a phone", "Carte bancaire de Tokena sur téléphone"), t("Card", "Carte")),
+      shot("tokena-m-plan", t("Paying a Tokena plan on a phone", "Paiement d'une formule Tokena sur téléphone"), t("Subscription", "Abonnement")),
+    ],
+  },
+  {
     slug: "animation-foot",
     name: "Animation Foot",
     kind: t("Mobile app", "Application mobile"),
@@ -227,8 +264,6 @@ export interface CatalogueItem {
   code?: { href: string; label: string };
 }
 
-const visit = (href: string, label: Text = t("Visit the site", "Visiter le site")) => ({ href, label });
-
 const CATALOGUE = [
   ...PROJECTS.map((p) => ({
     id: ("picture" in p && p.picture) || p.slug,
@@ -278,16 +313,6 @@ const CATALOGUE = [
     stack: "React, Vite, Tailwind CSS, YouTube API",
     link: visit("https://yt-thumbnail-generator.netlify.app/", t("Try it", "L'essayer")),
     code: code("youtube-thumbnail-generator"),
-  },
-  {
-    id: "tokena-card",
-    name: "Tokena",
-    kind: t("Dashboard", "Tableau de bord"),
-    group: "Practice",
-    text: t("A finance dashboard with live crypto prices, payments, invoices and reports, and a 3D bank card you can spin by hand.", "Un tableau de bord financier avec les prix des cryptos en direct, des paiements, des factures et des rapports, et une carte bancaire en 3D à faire tourner à la main."),
-    stack: "Next.js, TypeScript, HeroUI",
-    link: visit("https://tokena-alpha.vercel.app/"),
-    code: code("tokena-dashboard"),
   },
   {
     id: "ballamas",
